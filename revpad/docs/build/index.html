@@ -1,0 +1,38 @@
+---
+layout: revpad-docs
+title: Build a project
+description: Build C, C++, Rust and Go projects from RevPad with F7. Choose a CMake build directory and navigate from compiler diagnostics to source lines.
+---
+<p>Save your edits, focus a source file in the project and press <kbd>F7</kbd>. RevPad opens <strong>Build Output</strong> and shows the command it runs. To compile the editor itself, see <a href="../source/">Build RevPad from source</a>.</p>
+<aside class="caution">Build commands can execute code supplied by the project. Build only projects you trust.</aside>
+
+<h2 id="select">Select the project</h2>
+<p>Open the folder containing the project. In a repository with several languages, the active file helps RevPad select a tool. For example, focus <code>cli/src/main.rs</code> for the Cargo project or <code>api/main.go</code> for the Go module. Check the command in Build Output before interpreting the results.</p>
+<table>
+  <thead><tr><th>Project file</th><th>Build command</th></tr></thead>
+  <tbody>
+    <tr><td><code>Cargo.toml</code></td><td><code>cargo build</code> with short diagnostic output.</td></tr>
+    <tr><td><code>go.mod</code></td><td><code>go build ./...</code> across packages in the module.</td></tr>
+    <tr><td><code>CMakeLists.txt</code></td><td>Configure a new build if needed, then run <code>cmake --build</code> on the chosen directory.</td></tr>
+    <tr><td><code>Makefile</code> or <code>makefile</code></td><td><code>make</code> using the default target.</td></tr>
+    <tr><td><code>.sln</code> on Windows</td><td>MSBuild on the solution. Make sure <code>MSBuild</code> is on the editor’s <code>PATH</code>.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="cmake">Choose a CMake build</h2>
+<p>RevPad checks <code>build/CMakeCache.txt</code>. If that file exists, it uses the configured build. Otherwise it looks one level down inside <code>build/</code>.</p>
+<ul>
+  <li><strong>One configured child</strong> such as <code>build/debug/</code> is selected automatically.</li>
+  <li><strong>Several configured children</strong> require a choice. Open the directory containing the desired <code>CMakeCache.txt</code> as the workspace and press <kbd>F7</kbd>.</li>
+  <li><strong>No configuration</strong> starts a first configure and build. To choose a generator or toolchain, configure the directory yourself before pressing <kbd>F7</kbd>.</li>
+</ul>
+<pre><code>cmake -S . -B build
+cmake --build build</code></pre>
+
+<h2 id="diagnostics">Jump to a diagnostic</h2>
+<p>Double-click a row that has a file and line, or select it and press <kbd>Enter</kbd>. A diagnostic such as <code>src/parser.cpp:37:12: error: expected expression</code> takes you to the source line. Fix the earliest relevant error, save and build again. Later errors can follow from the first one.</p>
+<p>A linker failure or missing build tool may have no source location. Read the command and messages above it. Use <strong>Stop build</strong> to cancel a build in progress.</p>
+
+<h2 id="standalone">Compile a single file</h2>
+<p>When no supported project is found, open a standalone program with an entry point. RevPad can run <code>rustc</code> for Rust, <code>go build</code> for Go, or a C/C++ compiler. On Windows that compiler is <code>cl</code>. On Linux and Mac it looks for <code>cc</code> or <code>c++</code> and can fall back to Clang. Output goes in <code>build/</code> next to the file.</p>
+<p>For extra libraries, include paths or multiple translation units, describe the build in a project file. A successful build checks compilation. For additional diagnostics run <a href="../analysis/">Code Review</a>.</p>

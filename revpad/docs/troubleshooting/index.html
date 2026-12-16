@@ -1,0 +1,37 @@
+---
+layout: revpad-docs
+title: Troubleshoot RevPad
+description: Diagnose a missing clangd or Cppcheck engine, an empty Git Changes list, missing review findings, build selection problems and draft recovery in RevPad.
+---
+<p>Start with the command that failed. Run the matching tool from the project directory and compare its output with the message in RevPad.</p>
+
+<h2 id="tools">A tool works only in the terminal</h2>
+<p>A desktop launcher and a terminal can have different search paths. Quit RevPad, open a terminal where the tool works and start a fresh copy from there. On Linux, <code>revpad --multiple .</code> ensures the request reaches that new process.</p>
+<p>Check the exact executable. For example, folder search on Linux and Mac uses <code>rg</code>, review of Rust uses <code>cargo clippy</code>, and Git integration uses <code>git</code>. If starting from a terminal fixes it, make the tool available to the desktop session and relaunch the editor.</p>
+
+<h2 id="clangd">F2 or F12 cannot run clangd</h2>
+<ol>
+  <li>Run <code>clangd --version</code>. Having <code>clang</code> or GCC installed does not guarantee that the separate language server is available.</li>
+  <li>Install clangd using your package manager or the <a href="../install/#windows">Windows x64 setup option</a>. On Linux and Mac check <code>command -v clangd</code>. On Windows check <code>where.exe clangd</code> for a system installation.</li>
+  <li>If the server starts but cannot resolve a symbol, open the project root and check the <a href="../cpp/#clangd">compilation database</a>. Build generated headers and confirm that the SDK paths in the database exist on this machine.</li>
+</ol>
+
+<h2 id="git">Git Changes is empty</h2>
+<p>Check the active workspace header and run these commands from that folder.</p>
+<pre><code>git rev-parse --show-toplevel
+git status --short -- .</code></pre>
+<p>Only new untracked files? RevPad starts this folder in <strong>All Files</strong>. Select <a href="../workspaces/#views">Git Changes</a> manually. If an edit is still in an unsaved tab, save it before checking the file list.</p>
+<p>If the file appears but its gutter is empty, check <strong>Show Git Changes</strong>. An untracked file has no version in <code>HEAD</code>. RevPad also limits the overlay to documents up to 8 MiB and 150,000 lines. At the final change <kbd>F9</kbd> stops. Use <kbd>Shift+F9</kbd> to move to another file.</p>
+
+<h2 id="review">Code Review shows no findings</h2>
+<p>Save your edits and select <strong>Show all findings</strong>. Check the scan status for tool errors. Rust and Go review needs a Cargo project or Go module inside the selected workspace. Run <code>cargo clippy --all-targets</code> or <code>go vet ./...</code> at the corresponding project root.</p>
+<p>For a missing Cppcheck engine, reinstall or extract the complete <a href="../install/">release package</a>. A copy of the Linux executable alone loses the directory containing the engine. On Mac keep the files inside the app bundle together.</p>
+
+<h2 id="build">F7 selects the wrong build</h2>
+<p>Focus a source file belonging to the intended project. If several CMake builds are configured, open the specific folder containing <code>CMakeCache.txt</code>. Compare the first command in <strong>Build Output</strong> with the command you use in a terminal. See <a href="../build/#select">project selection</a>.</p>
+
+<h2 id="drafts">A recovered tab has a different name</h2>
+<p>RevPad keeps the recovered text separate when the original file changed or disappeared. Save a copy and compare the two before replacing anything. See <a href="../editing/#drafts">draft recovery</a>.</p>
+
+<h2 id="report">Report a reproducible problem</h2>
+<p>Include the RevPad version, operating system, installation type, smallest example you can share, steps, expected result and actual message in a <a href="https://github.com/mandala-dev/RevPad/issues">GitHub issue</a>. For a project tool, include its version and the command that reproduces the failure. Remove private paths and project content from logs before posting.</p>

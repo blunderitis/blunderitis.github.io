@@ -1,0 +1,39 @@
+---
+layout: revpad-docs
+title: Install RevPad
+description: Download RevPad for Windows, Linux x64 or Apple Silicon. Check runtime requirements and choose the tools needed for Git review, search and C++ navigation.
+---
+{% assign app = site.data.revpad %}
+{% capture download %}https://github.com/mandala-dev/RevPad/releases/download/v{{ app.version }}/{% endcapture %}
+<p>Choose the package for your machine. You can edit text immediately. Install the extra tools below as you need them.</p>
+
+<h2 id="windows">Windows</h2>
+<p><a href="{{ download }}{{ app.windows }}">Download the x64 installer</a>. Run <code>{{ app.windows }}</code>. For C and C++ definition lookup, select <strong>Install C/C++ navigation</strong> during setup to download clangd.</p>
+<p>The <a href="https://github.com/mandala-dev/RevPad/releases/tag/v{{ app.version }}">release page</a> also has standalone editor MSIs and portable ZIPs for x64, x86 and ARM64. For a portable copy, extract the ZIP into a writable directory and run <code>RevPad.exe</code>. For navigation, make <code>clangd.exe</code> available on <code>PATH</code> or put it under <code>clangd\bin</code> beside the editor.</p>
+
+<h2 id="linux">Linux x64</h2>
+<p><a href="{{ download }}{{ app.linux }}">Download the Linux archive</a>. The packaged build uses GTK 3, json-c, Hunspell 1.7 and TinyXML-2 runtimes compatible with Ubuntu 24.04. Run these commands in the download directory.</p>
+<pre><code>tar -xzf {{ app.linux }}
+./RevPad/bin/revpad</code></pre>
+<p>Keep the extracted directory together. The editor looks for its bundled Cppcheck engine relative to its own location. For a desktop launcher use the absolute path to <code>RevPad/bin/revpad</code>. Append <code>--multiple</code> if each click should start another instance.</p>
+<p>For a distribution with different library versions, <a href="../source/#linux">build from source</a> against its packages.</p>
+
+<h2 id="mac">macOS preview</h2>
+<p><a href="{{ download }}{{ app.mac }}">Download the Apple Silicon ZIP</a>. This preview targets macOS 26. Extract the archive, move <code>RevPad.app</code> to Applications and open it from Finder. The app includes the GTK runtime and Cppcheck.</p>
+<aside class="caution">The v{{ app.version }} preview is ad hoc signed and has no Apple notarization. macOS may block it. See the <a href="https://github.com/mandala-dev/RevPad/releases/tag/v{{ app.version }}">release notes</a> or <a href="../source/#mac">build the app locally</a>.</aside>
+
+<h2 id="tools">Tools for each task</h2>
+<table>
+  <thead><tr><th>Task</th><th>What RevPad uses</th></tr></thead>
+  <tbody>
+    <tr><td>Review a Git checkout</td><td>Git on <code>PATH</code>. Check with <code>git --version</code>.</td></tr>
+    <tr><td>Search folders on Linux and Mac</td><td>ripgrep. Its executable is <code>rg</code>. Check with <code>rg --version</code>.</td></tr>
+    <tr><td>Analyze C or C++</td><td>Cppcheck comes with the editor.</td></tr>
+    <tr><td>Check spelling</td><td>On Linux and Mac install a Hunspell dictionary for your language. Windows uses system spelling support.</td></tr>
+    <tr><td>Look up C++ symbols</td><td><code>clangd --version</code> should work if you installed it separately. The compiler named <code>clang</code> serves a different purpose.</td></tr>
+    <tr><td>Build C or C++</td><td>A compiler and the tools used by the project, such as CMake, Make or MSBuild on Windows.</td></tr>
+    <tr><td>Build and review Rust</td><td>Rust and Cargo. Install Clippy for review and check <code>cargo clippy --version</code>.</td></tr>
+    <tr><td>Build and review Go</td><td>The Go toolchain includes <code>go vet</code>. Check <code>go version</code>.</td></tr>
+  </tbody>
+</table>
+<p>Restart RevPad after changing the environment. If a tool works in a terminal but the editor cannot find it, see <a href="../troubleshooting/#tools">tool discovery</a>.</p>

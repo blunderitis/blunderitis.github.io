@@ -1,0 +1,40 @@
+---
+layout: revpad-docs
+title: Open RevPad from a terminal
+description: Launch RevPad at a line number, pass folders and filenames, open a separate instance or wait for a tab to close when using RevPad as an external editor.
+---
+<p>Pass a file to open a tab or a directory to open a workspace. Quote paths containing spaces. The examples below assume the executable is on your <code>PATH</code> unless they give a full path.</p>
+
+<h2 id="linux">Linux</h2>
+<pre><code>revpad .
+revpad --line 42 "src/retry policy.cpp"
+revpad --multiple ./another-project
+revpad --newifmissing notes.md
+revpad --wait message.txt</code></pre>
+<p>For the extracted archive, replace <code>revpad</code> with the path to <code>RevPad/bin/revpad</code>. To launch a fresh window from Xfce, set the launcher command to the full executable path followed by <code>--multiple</code>.</p>
+
+<h2 id="windows">Windows</h2>
+<pre><code>RevPad.exe /line:42 "C:\work\demo\src\retry policy.cpp"
+RevPad.exe /multiple "C:\work\demo"
+RevPad.exe /newifmissing notes.md
+RevPad.exe /wait message.txt</code></pre>
+<p>Use the slash form for Windows switches. In PowerShell, use <code>.\RevPad.exe</code> if your current folder contains the executable and it is outside <code>PATH</code>.</p>
+
+<h2 id="mac">macOS</h2>
+<p>Use Finder’s <strong>Open With</strong> or the first command below for a normal file open. For editor options, run the executable inside the app bundle. These paths assume you moved RevPad to Applications.</p>
+<pre><code>open -a /Applications/RevPad.app ./main.cpp
+/Applications/RevPad.app/Contents/MacOS/RevPad --line 42 ./main.cpp
+/Applications/RevPad.app/Contents/MacOS/RevPad --wait ./message.txt</code></pre>
+<p>A direct command can launch a separate process when no GLib session bus is available.</p>
+
+<h2 id="options">Choose an option</h2>
+<table>
+  <thead><tr><th>Option</th><th>Effect</th></tr></thead>
+  <tbody>
+    <tr><td><code>--line 42</code> or <code>/line:42</code></td><td>Open a file at line 42. Line numbers start at 1.</td></tr>
+    <tr><td><code>--multiple</code> or <code>/multiple</code></td><td>Start a separate instance even when the editor is already open.</td></tr>
+    <tr><td><code>--newifmissing</code> or <code>/newifmissing</code></td><td>Open a missing path as an unsaved document. Save to create it on disk.</td></tr>
+    <tr><td><code>--wait</code> or <code>/wait</code></td><td>Keep the calling tool waiting until you close the requested tabs. Saving alone leaves the caller waiting.</td></tr>
+  </tbody>
+</table>
+<p>To try RevPad for one Git command on Linux, run <code>GIT_EDITOR='revpad --wait' git config --local --edit</code> in a checkout. Close the tab to return to the shell. This sets the editor for that invocation only.</p>

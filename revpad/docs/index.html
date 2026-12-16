@@ -1,0 +1,34 @@
+---
+layout: revpad-docs
+title: Review your first patch
+description: Walk through a local Git patch in RevPad. Find changed files, inspect deleted lines, check findings and jump from a build error to the source.
+---
+<p>Start with a local Git checkout and one saved edit. You can read the diff, change the code, and build it in the same editor.</p>
+<p>New to RevPad? <a href="install/">Install the editor</a> and make sure <code>git --version</code> works. If you already have a project with uncommitted changes, skip to <a href="#open">Open the folder</a>.</p>
+
+<h2 id="sample">Try a small patch</h2>
+<p>In a scratch repository, save this as <code>retry.cpp</code> and commit the file. The commit gives RevPad a version to compare against.</p>
+<pre><code>bool shouldRetry(int attempts) {
+    // Limit requests to the server.
+    return attempts &lt; 3;
+}</code></pre>
+<p>Now change <code>3</code> to <code>5</code>, remove the comment and save. Leave those two edits uncommitted. As you review, ask whether five attempts includes the first request.</p>
+
+<h2 id="open">Open the folder</h2>
+<ol>
+  <li>Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>O</kbd> and choose the checkout. Use <kbd>Command</kbd> in place of <kbd>Ctrl</kbd> on macOS.</li>
+  <li>Open <strong>Git Changes</strong> in the workspace pane. RevPad selects this view automatically when it finds tracked changes.</li>
+  <li>Click a file. The colored strip beside the line numbers shows where the open document differs from the last commit.</li>
+</ol>
+<figure>
+  <a href="../git-change-review.png"><img src="../git-change-review.png" width="1030" height="386" alt="The workspace lists RetryPolicy.cpp and its test. A blue mark points to the edited retry limit."></a>
+  <figcaption>In this project the retry limit changed in two places. Visit the test file to see which behavior the author expects.</figcaption>
+</figure>
+
+<h2 id="move">Read and edit the diff</h2>
+<p>Press <kbd>F9</kbd> to move forward or <kbd>F10</kbd> to go back within the file. Click a red deletion arrow to read removed lines. Edit a value and watch the highlights update while you type.</p>
+<p>At the last change, press <kbd>Shift</kbd> + <kbd>F9</kbd> to open the next file. <kbd>Shift</kbd> + <kbd>F10</kbd> takes you back. See <a href="git/">Git changes</a> for the distinction between saved files and open tabs.</p>
+
+<h2 id="check">Check the result</h2>
+<p>Save your changes. In a project you trust, choose <strong>Main → Code Review</strong> to <a href="analysis/">check the changed lines</a>. For a buildable project, press <kbd>F7</kbd> and double-click a diagnostic to <a href="build/">open its source line</a>. The small example above is just a function and has no program entry point.</p>
+<aside>Prefer a compact window? Press <kbd>Ctrl</kbd> + <kbd>F1</kbd> to hide the ribbon. Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> to find a command by name. The <a href="shortcuts/">shortcut list</a> includes Mac bindings.</aside>

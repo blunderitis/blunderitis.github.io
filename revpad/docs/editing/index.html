@@ -1,0 +1,41 @@
+---
+layout: revpad-docs
+title: Editing and recovery
+description: Use the RevPad command palette and Preferences, find and replace text, control encoding and line endings, and restore sessions and unsaved drafts.
+---
+<p>Use the ribbon to discover commands or switch to the compact bar. Your shortcuts still work when the ribbon is hidden.</p>
+
+<h2 id="preferences">Set up the editor</h2>
+<p>RevPad starts with the dark theme and ribbon enabled. Press <kbd>Ctrl</kbd> + <kbd>F1</kbd> to show or hide the ribbon. RevPad remembers your choice. In compact mode the bar also has buttons for <strong>Command Palette</strong> and <strong>Preferences</strong>.</p>
+<ul>
+  <li>Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> to search for a command. Type a few letters and select a result to run it.</li>
+  <li>Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>,</kbd> for Preferences. Search for a setting and click its checkbox. Changes are saved immediately.</li>
+  <li>On Linux and Mac, choose <strong>Use System Theme</strong> to follow the desktop. <strong>Editor Font</strong> sets the face and size across tabs.</li>
+  <li>Press <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> to toggle line numbers.</li>
+</ul>
+<p>On Mac use <kbd>Command</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> for commands and <kbd>Command</kbd> + <kbd>Option</kbd> + <kbd>,</kbd> for Preferences.</p>
+
+<h2 id="find">Find and replace</h2>
+<p>Press <kbd>Ctrl</kbd> + <kbd>F</kbd> to search the current document. <kbd>F3</kbd> moves to the next match and <kbd>Shift</kbd> + <kbd>F3</kbd> goes back. Use <kbd>Ctrl</kbd> + <kbd>H</kbd> for Replace, or <kbd>Command</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd> on macOS.</p>
+<p>On Linux or Mac, enable <strong>Regex</strong> and try finding <code>retry_([0-9]+)</code> and replacing it with <code>attempt_\1</code>. A match such as <code>retry_12</code> becomes <code>attempt_12</code>. Check one replacement before using <strong>Replace All</strong> across the document.</p>
+<p>Use <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> to search a folder. Save any edits you want included. Linux and Mac use <code>rg</code> from ripgrep for this search.</p>
+
+<h2 id="format">Preserve file formatting</h2>
+<p>On Linux and Mac, use <strong>Other → Document Format</strong> to choose the encoding and line endings for the current tab. The editor preserves byte-order marks in UTF-8, UTF-16 and UTF-32. Check the project’s <code>.editorconfig</code> for indentation, trailing whitespace and final newline rules applied when saving.</p>
+<p>If many unrelated lines light up in the Git gutter, check the line endings before saving a second time. Compare the patch in <a href="../git/">Git Changes</a>.</p>
+
+<h2 id="sessions">Reopen tabs and sessions</h2>
+<p>On Linux and Mac, <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> reopens a closed tab. Use <kbd>Command</kbd> on Mac. Choose <strong>Other → Load Last Session</strong> to restore files, selections, active tab and workspace from your last clean exit. Enable <strong>Load Session on Start</strong> to do this automatically when launching without file arguments.</p>
+<p>The <a href="../workspaces/#recent">workspace list</a> is remembered separately. You can reopen a project without restoring every tab you had open.</p>
+
+<h2 id="drafts">Recover unsaved work</h2>
+<p>RevPad snapshots modified documents about every five seconds, including untitled tabs. On Linux and Mac choose <strong>Keep Draft</strong> when closing if you plan to continue later. Saving or explicitly discarding the draft clears the recovery copy.</p>
+<p>If the original file changed outside RevPad or disappeared, recovery opens a separate copy. Compare it with the version on disk and use Save As to preserve both versions while you decide what to keep.</p>
+<table>
+  <thead><tr><th>Installation</th><th>Draft location</th></tr></thead>
+  <tbody>
+    <tr><td>Windows installed</td><td><code>%APPDATA%\RevPad\drafts</code></td></tr>
+    <tr><td>Windows portable</td><td>The <code>drafts</code> folder beside <code>RevPad.exe</code></td></tr>
+    <tr><td>Linux</td><td><code>$XDG_DATA_HOME/revpad/drafts</code>, normally <code>~/.local/share/revpad/drafts</code></td></tr>
+  </tbody>
+</table>

@@ -1,0 +1,33 @@
+---
+layout: revpad-docs
+title: Navigate C and C++ code
+description: Find definitions and references with clangd, switch between source and header files, and trace direct and indirect include dependencies in RevPad.
+---
+<p>Use the dependency diagram to see which files include a header. Use clangd to follow a symbol to its definition or locate its callers.</p>
+
+<h2 id="includes">Trace includes</h2>
+<ol>
+  <li>Open a C or C++ file in the project workspace and press <kbd>F8</kbd> for <strong>File Dependencies</strong>.</li>
+  <li>Follow outgoing relationships to read the headers this file includes. For a header change, follow incoming relationships to see which other files depend on it.</li>
+  <li>Follow an indirect chain through intermediate headers. Click a workspace path in the diagram to open the corresponding file.</li>
+</ol>
+<p>For example, if <code>client.cpp</code> includes <code>policy.h</code> and that header includes <code>limits.h</code>, changing a constant in <code>limits.h</code> can affect <code>client.cpp</code>. Inspect incoming includes before changing its meaning.</p>
+<p>Press <kbd>F4</kbd> for <strong>Corresponding File</strong> to switch between a source and its matching header. To browse signatures in the current document, open <strong>Functions</strong> from the main ribbon or command palette.</p>
+
+<h2 id="clangd">Set up clangd</h2>
+<p>Check <code>clangd --version</code> for a separately installed copy. On Windows x64, the installer also offers <strong>Install C/C++ navigation</strong>. See <a href="../install/#tools">tools for each task</a> if you have the Clang compiler but the language server is missing.</p>
+<p>Give clangd the compile options used for the real project. For a CMake project using Ninja or Makefiles, configure it from the project root with compilation database export enabled.</p>
+<pre><code>cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON</code></pre>
+<p>Look for <code>build/compile_commands.json</code>. Check that the entry for your source file includes its header paths, compiler options and preprocessor definitions. Generated headers may require a <a href="../build/#cmake">first build</a>.</p>
+
+<h2 id="symbols">Follow a symbol</h2>
+<table>
+  <thead><tr><th>Command</th><th>How to use it</th></tr></thead>
+  <tbody>
+    <tr><td>Definition</td><td>Place the caret on an identifier and press <kbd>F12</kbd> or <kbd>F2</kbd>.</td></tr>
+    <tr><td>Peek Definition</td><td>Press <kbd>Alt</kbd> + <kbd>F12</kbd> to read the definition in place. Use <kbd>Option</kbd> on Mac.</td></tr>
+    <tr><td>References</td><td>Press <kbd>Shift</kbd> + <kbd>F12</kbd> and select a use from the results. Lookup can include edits in open documents.</td></tr>
+    <tr><td>Back and forward</td><td>Use <kbd>Alt</kbd> + <kbd>←</kbd> or <kbd>Alt</kbd> + <kbd>→</kbd> to revisit a location.</td></tr>
+  </tbody>
+</table>
+<p>If two overloads look alike, compare their full signatures and the argument types at the call site. If lookup fails even on a known symbol, <a href="../troubleshooting/#clangd">check the database and tool environment</a>.</p>

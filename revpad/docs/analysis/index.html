@@ -1,0 +1,34 @@
+---
+layout: revpad-docs
+title: Analyze code changes
+description: Use RevPad Code Review to compare duplicate functions and inspect Cppcheck, Cargo Clippy and go vet findings on changed lines or across the whole workspace.
+---
+<p>Code Review collects findings from saved source files. Start with the patch, then widen the view if a warning might come from an older line.</p>
+
+<h2 id="scan">Run a review</h2>
+<ol>
+  <li>Open the project folder. Include <code>Cargo.toml</code> for Rust or <code>go.mod</code> for Go. Save the tabs you want to check.</li>
+  <li>Choose <strong>Main → Code Review</strong>, or open the command palette and type <em>Code Review</em>. The scan begins when the window opens.</li>
+  <li>Select a finding to read its detail and preview the source. Open the location to edit it. If two locations are listed, inspect both before deciding what to change.</li>
+  <li>Save your fix and run Code Review again. Use <strong>Stop scan</strong> if you opened a larger project than intended.</li>
+</ol>
+<aside class="caution">Use project tools only in checkouts you trust. Cargo can run build scripts while Clippy is analyzing the project.</aside>
+
+<h2 id="filter">Understand the filter</h2>
+<p>In Git workspaces the initial list focuses on changed lines. A warning elsewhere in an edited file can still be hidden. Select <strong>Show all findings</strong> to look at the entire scan, including unchanged code.</p>
+<p>The review includes supported tracked files and untracked files that Git does not ignore. For filtering purposes, a new untracked file counts as changed throughout. Outside Git, review the full results.</p>
+
+<h2 id="cpp">C and C++</h2>
+<p>RevPad uses its bundled Cppcheck engine for selected diagnostics, including duplicate conditions, uninitialized variables and possible null pointer use. It also examines functions for similar bodies and flags numeric literals in conditions.</p>
+<figure>
+  <a href="/revpad/code-analysis.png"><img src="/revpad/code-analysis.png" width="910" height="436" alt="The Code Review window lists a literal 12 and a possible duplicate. The preview compares retryDelay and replayDelay."></a>
+  <figcaption>Read both versions of the retry logic. A shared limit might belong in one named constant. Two similar functions can still have different contracts.</figcaption>
+</figure>
+<p>A possible duplicate is a prompt to compare behavior. Check return values, boundary conditions and side effects before combining implementations. A Cppcheck finding can appear without clangd, which handles <a href="../cpp/">symbol lookup</a> separately.</p>
+
+<h2 id="rust">Rust with Clippy</h2>
+<p>RevPad locates Cargo projects from their <code>.rs</code> files and runs <code>cargo clippy --all-targets</code> with short diagnostics. The check can include tests and examples. Run that command next to <code>Cargo.toml</code> to reproduce a warning. With rustup, install a missing Clippy component using <code>rustup component add clippy</code>.</p>
+
+<h2 id="go">Go with vet</h2>
+<p>For Go modules, RevPad runs <code>go vet ./...</code> from the module. A diagnostic might flag a mismatch between a formatting verb and an argument. Follow the file and line to inspect the call. If vet cannot load a package, run the same command beside <code>go.mod</code> and check the first tool error.</p>
+<p>When the findings look right, <a href="../build/">build the project</a> to check that the changes compile.</p>

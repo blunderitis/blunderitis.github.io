@@ -1,0 +1,29 @@
+---
+layout: revpad-docs
+title: Organize your workspaces
+description: Open several project folders in RevPad, switch the active Git workspace, resize the file pane and reopen recent folders without closing tabs.
+---
+<p>A workspace is a folder. You can keep several folders in the pane and review one at a time. Open tabs stay available as you switch.</p>
+
+<h2 id="add">Add a project</h2>
+<p>Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>O</kbd>, choose <strong>Open Folder</strong> on the main ribbon, or drop a folder on the workspace pane. Choose the root of your checkout to include every changed file. Choose a subfolder to focus on one component.</p>
+<p>Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd> to show or hide the pane. Drag the divider between the pane and the editor to resize it. On macOS use <kbd>Command</kbd> for these shortcuts.</p>
+
+<h2 id="switch">Switch the active folder</h2>
+<ol>
+  <li>Open a second folder. Its header moves below the other headers and its files appear beneath it.</li>
+  <li>Select the first header to return to that project. Select the active header again to fold or expand the list.</li>
+  <li>Check the active header before using <kbd>Shift</kbd> + <kbd>F9</kbd>. Changed-file navigation follows the active workspace, even if a tab from another project still has focus.</li>
+</ol>
+
+<h2 id="views">Choose a file view</h2>
+<p>RevPad checks for staged and unstaged changes to tracked files when it opens a folder. A tracked edit selects <strong>Git Changes</strong>. A clean checkout, a directory outside Git or a checkout with only untracked files opens in <strong>All Files</strong>.</p>
+<ul>
+  <li><strong>Linux and macOS</strong> have a pair of view buttons above the tree. Choose <strong>Git Changes</strong> to include new, untracked files in the list or <strong>All Files</strong> to browse the directory.</li>
+  <li><strong>Windows</strong> has <strong>Other → File Tree → Git Changes Only</strong>. <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>F9</kbd> toggles the filter.</li>
+</ul>
+<p>Git Changes groups files by workspace-relative folder. For example, <code>client/src/config.h</code> and <code>server/src/config.h</code> appear under different paths. Click a file once to open it.</p>
+
+<h2 id="recent">Reopen a project</h2>
+<p>Press <kbd>Ctrl</kbd> + <kbd>R</kbd> for <strong>Open Recent</strong>. Folders come first, followed by files. Pinned entries appear at the top of each group.</p>
+<p>On restart, RevPad restores the folders it can still find and silently drops missing paths. A folder supplied on the <a href="../command-line/">command line</a> takes precedence. To also restore open files, see <a href="../editing/#sessions">sessions and drafts</a>.</p>

@@ -1,0 +1,70 @@
+{% assign app = site.data.revpad %}
+{% assign current = page.url | remove: 'index.html' %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} · RevPad documentation</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <link rel="canonical" href="https://mandala-dev.github.io{{ current }}">
+  <link rel="icon" href="/revpad/icon.png">
+  <link rel="stylesheet" href="/revpad/docs/guide.css">
+  <script defer src="/revpad/docs/guide.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="top">
+      <a class="brand" href="/revpad/"><img src="/revpad/icon.png" width="32" height="32" alt="">RevPad</a>
+      <a class="home" href="/revpad/docs/">Docs</a>
+      <button id="search" hidden aria-haspopup="dialog">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg>
+        Search<span> docs</span><kbd>/</kbd>
+      </button>
+      <a class="github" href="https://github.com/mandala-dev/RevPad">GitHub ↗</a>
+      <button id="menu" hidden aria-expanded="false" aria-controls="topics">Menu</button>
+    </div>
+  </header>
+  <div class="layout">
+    <nav id="topics" aria-label="Guide chapters">
+      {% for topic in app.topics %}
+        {% if topic.group %}<p>{{ topic.group }}</p>{% endif %}
+        {% if current == topic.path %}{% assign position = forloop.index0 %}{% endif %}
+        <a href="{{ topic.path }}"{% if current == topic.path %} aria-current="page"{% endif %}>{{ topic.label }}</a>
+      {% endfor %}
+    </nav>
+    <main id="content">
+      <div class="edition">{% if page.preview %}Unreleased · Development preview{% else %}RevPad v{{ app.version }} · User guide{% endif %}</div>
+      <article>
+        <h1>{{ page.title }}</h1>
+        {{ content }}
+      </article>
+      <nav class="turn" aria-label="Adjacent chapters">
+        {% if position > 0 %}
+          {% assign before = position | minus: 1 %}
+          {% assign prev = app.topics[before] %}
+          <a href="{{ prev.path }}"><span>← Previous</span>{{ prev.label }}</a>
+        {% endif %}
+        {% assign after = position | plus: 1 %}
+        {% assign next = app.topics[after] %}
+        {% if next %}<a class="next" href="{{ next.path }}"><span>Next →</span>{{ next.label }}</a>{% endif %}
+      </nav>
+      <footer>
+        <a href="/revpad/">RevPad home</a>
+        <a href="https://github.com/mandala-dev/RevPad/releases/latest">Release notes</a>
+        <a href="https://github.com/mandala-dev/RevPad/issues">Report an issue</a>
+      </footer>
+    </main>
+    <nav id="contents" aria-label="On this page" hidden><p>On this page</p></nav>
+  </div>
+  <dialog id="finder" aria-label="Search RevPad documentation">
+    <form method="dialog">
+      <input type="search" aria-label="Search the guide" placeholder="Search the guide" autocomplete="off" autofocus>
+      <button>Close</button>
+    </form>
+    <p role="status"></p>
+    <div id="results"></div>
+  </dialog>
+</body>
+</html>

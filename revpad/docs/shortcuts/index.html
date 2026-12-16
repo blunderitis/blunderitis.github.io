@@ -1,0 +1,59 @@
+---
+layout: revpad-docs
+title: Keyboard shortcuts
+description: Look up RevPad shortcuts for Git review, builds, C++ navigation, workspace views, search and editing on Windows, Linux and macOS.
+---
+<p>These are the default keys. The command palette lets you look up a command by name while the ribbon is hidden. On keyboards with media keys, you may need to hold <kbd>Fn</kbd> to send a function key.</p>
+
+<h2 id="review">Review and build</h2>
+<table>
+  <thead><tr><th>Keys</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>F9</kbd> / <kbd>F10</kbd></td><td>Next or previous <a href="../git/#navigation">change in this file</a>. Stops at the end.</td></tr>
+    <tr><td><kbd>Shift+F9</kbd> / <kbd>Shift+F10</kbd></td><td>Next or previous changed file. Wraps and skips deletions.</td></tr>
+    <tr><td><kbd>F7</kbd></td><td><a href="../build/">Build Project</a>. Use <kbd>Enter</kbd> on a diagnostic to open the line.</td></tr>
+    <tr><td><kbd>F8</kbd></td><td>Explore C/C++ file dependencies.</td></tr>
+    <tr><td><kbd>F4</kbd></td><td>Switch between the source and header.</td></tr>
+    <tr><td><kbd>F12</kbd> or <kbd>F2</kbd></td><td>Go to a C/C++ definition using <a href="../cpp/#clangd">clangd</a>.</td></tr>
+    <tr><td><kbd>Alt+F12</kbd></td><td>Peek at a definition. Use <kbd>Option+F12</kbd> on Mac.</td></tr>
+    <tr><td><kbd>Shift+F12</kbd></td><td>Find references to a C/C++ symbol.</td></tr>
+    <tr><td><kbd>Alt+←</kbd> / <kbd>Alt+→</kbd></td><td>Go back or forward in navigation history. Use Option on Mac.</td></tr>
+  </tbody>
+</table>
+<p>Open <a href="../analysis/">Code Review</a> by name from the command palette. Linux also has <kbd>Ctrl+Alt+G</kbd> and macOS has <kbd>⌘+Option+G</kbd>.</p>
+
+<h2 id="files">Files and workspaces</h2>
+<table>
+  <thead><tr><th>Windows / Linux</th><th>Mac</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>Ctrl+Shift+P</kbd></td><td><kbd>⌘⇧P</kbd></td><td>Command Palette</td></tr>
+    <tr><td><kbd>Ctrl+Alt+,</kbd></td><td><kbd>⌘⌥,</kbd></td><td>Preferences</td></tr>
+    <tr><td><kbd>Ctrl+F1</kbd></td><td><kbd>⌘F1</kbd></td><td>Show or hide the ribbon</td></tr>
+    <tr><td><kbd>Ctrl+Shift+D</kbd></td><td><kbd>⌘⇧D</kbd></td><td>Show or hide the workspace pane</td></tr>
+    <tr><td><kbd>Ctrl+R</kbd></td><td><kbd>⌘R</kbd></td><td>Open Recent</td></tr>
+    <tr><td><kbd>Ctrl+Shift+O</kbd></td><td><kbd>⌘⇧O</kbd></td><td>Open Folder</td></tr>
+    <tr><td><kbd>Ctrl+O</kbd></td><td><kbd>⌘O</kbd></td><td>Open a file</td></tr>
+    <tr><td><kbd>Ctrl+N</kbd></td><td><kbd>⌘N</kbd></td><td>New document</td></tr>
+    <tr><td><kbd>Ctrl+S</kbd></td><td><kbd>⌘S</kbd></td><td>Save</td></tr>
+    <tr><td><kbd>Ctrl+Shift+S</kbd></td><td><kbd>⌘⇧S</kbd></td><td>Save All</td></tr>
+    <tr><td><kbd>Ctrl+W</kbd></td><td><kbd>⌘W</kbd></td><td>Close the current tab</td></tr>
+  </tbody>
+</table>
+
+<h2 id="edit">Editing and search</h2>
+<p>On Mac, ⌘ means Command, ⇧ means Shift and ⌥ means Option. Two-step editor shortcuts that start with Control keep that key.</p>
+<table>
+  <thead><tr><th>Windows / Linux</th><th>Mac</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>Ctrl+F</kbd></td><td><kbd>⌘F</kbd></td><td>Find in this document</td></tr>
+    <tr><td><kbd>Ctrl+H</kbd></td><td><kbd>⌘⇧H</kbd></td><td>Replace</td></tr>
+    <tr><td><kbd>Ctrl+Shift+F</kbd></td><td><kbd>⌘⇧F</kbd></td><td>Find in Folder</td></tr>
+    <tr><td><kbd>F3</kbd> / <kbd>Shift+F3</kbd></td><td><kbd>F3</kbd> / <kbd>⇧F3</kbd></td><td>Next or previous match</td></tr>
+    <tr><td><kbd>Ctrl+G</kbd></td><td><kbd>⌘G</kbd></td><td>Go to Line</td></tr>
+    <tr><td><kbd>Ctrl+/</kbd></td><td><kbd>⌘/</kbd></td><td>Toggle line comment</td></tr>
+    <tr><td><kbd>Ctrl+M</kbd></td><td><kbd>⌘M</kbd></td><td>Toggle Bookmark</td></tr>
+    <tr><td><kbd>Ctrl+.</kbd> / <kbd>Ctrl+,</kbd></td><td><kbd>⌘.</kbd> / <kbd>⌘,</kbd></td><td>Next or previous bookmark</td></tr>
+    <tr><td><kbd>Alt+Shift+N</kbd></td><td><kbd>⌥⇧N</kbd></td><td>Toggle line numbers</td></tr>
+  </tbody>
+</table>
+<p>Looking for the new review commands? See the <a href="../preview/">unreleased shortcut list</a> for builds from the main branch.</p>

@@ -1,0 +1,41 @@
+---
+layout: revpad-docs
+title: Build RevPad from source
+description: Compile the RevPad editor on Windows, Linux or macOS from the release tag. Find the executable and run the GTK regression tests.
+---
+<p>Use the tagged source to reproduce the published editor. To compile your own program inside RevPad, see <a href="../build/">Build a project</a>.</p>
+
+<h2 id="checkout">Get the release source</h2>
+<pre><code>git clone --branch v{{ site.data.revpad.version }} https://github.com/mandala-dev/RevPad.git
+cd RevPad</code></pre>
+<p>For the latest development code use <code>--branch main</code> instead. The <a href="../preview/">unreleased guide</a> describes features added since the tag. Run the commands below from the repository root.</p>
+
+<h2 id="windows">Windows</h2>
+<p>Initialize the submodules, open <code>RevPad.sln</code> in Visual Studio 2022 with the C++ tools installed and build <strong>Release</strong> for <strong>x64</strong>.</p>
+<pre><code>git submodule update --init --recursive</code></pre>
+<p>The editor is <code>bin\Release64\bin\RevPad.exe</code>. Close that executable before rebuilding if the linker reports a sharing violation. To generate a compilation database for navigating RevPad’s own source, run <code>tools\ClangDatabase.ps1</code> in PowerShell after building.</p>
+
+<h2 id="linux">Linux</h2>
+<p>Install Clang, CMake, Ninja, Python 3, pkg-config, GLib’s <code>glib-compile-resources</code> and development packages for GTK 3, json-c, Hunspell 1.7 and TinyXML-2. The first build downloads and compiles the pinned Cppcheck engine. Install Git and ripgrep for the regression suite. Install clangd for symbol navigation checks.</p>
+<pre><code>git submodule update --init ext/lexilla ext/compact_enc_det ext/tinyexpr
+CC=clang CXX=clang++ cmake -S . -B build/linux -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release -DREVPAD_BUILD_TESTS=ON
+cmake --build build/linux
+./build/linux/revpad</code></pre>
+<p>Run the tests from a graphical session with the first command. On a headless machine with Xvfb installed, use the second command instead.</p>
+<pre><code>ctest --test-dir build/linux --output-on-failure</code></pre>
+<pre><code>xvfb-run -a ctest --test-dir build/linux --output-on-failure</code></pre>
+<p>To install the editor, desktop entry and icons for the current account, run <code>cmake --install build/linux --prefix "$HOME/.local"</code>. To produce a relocatable archive, run <code>tools/BuildLinuxBundle.sh build/linux</code>.</p>
+
+<h2 id="mac">Apple Silicon Mac</h2>
+<p>Install the Xcode Command Line Tools and Homebrew. These steps build the GTK editor and install a locally signed app with its runtime into the package directory.</p>
+<pre><code>brew install cmake pkgconf gtk+3 hunspell json-c tinyxml2 librsvg shared-mime-info
+git submodule update --init ext/lexilla ext/compact_enc_det ext/tinyexpr
+cmake -S . -B build/macos -DCMAKE_BUILD_TYPE=Release -DREVPAD_BUILD_TESTS=ON
+cmake --build build/macos
+cmake --install build/macos --prefix "$PWD/build/macos/package"
+open build/macos/package/RevPad.app</code></pre>
+<p>Run the tests from a logged-in desktop with Git and ripgrep installed.</p>
+<pre><code>XDG_DATA_DIRS="$(brew --prefix)/share:/usr/local/share:/usr/share" \
+  ctest --test-dir build/macos --output-on-failure</code></pre>
+<p>RevPad is developed with help from OpenAI Codex. See the <a href="https://github.com/mandala-dev/RevPad/tree/v{{ site.data.revpad.version }}">tagged source</a> for project credits, licensing and build scripts.</p>

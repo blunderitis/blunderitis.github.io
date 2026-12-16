@@ -1,0 +1,56 @@
+---
+layout: revpad-docs
+title: Review another round of changes
+description: Preview unreleased RevPad tools for review checkpoints, staged changes, changed functions, local notes, hunk reverts and project tests.
+preview: true
+---
+<p>This page previews work in progress. The v{{ site.data.revpad.version }} downloads predate these tools. Labels may differ between <a href="https://github.com/mandala-dev/RevPad/tree/main">development builds</a>. See <a href="../git/">Git changes</a> for the published version.</p>
+<aside>For a second review pass, save a checkpoint after the first pass. You can then see what changed since that moment, even if someone committed the work in between.</aside>
+
+<h2 id="compare">Choose a comparison</h2>
+<p>Press <kbd>Ctrl+F8</kbd> for <strong>Review Tools</strong>. On Linux and Mac you can also click the comparison and progress count above the file list. For these shortcuts, use Command in place of Ctrl on Mac.</p>
+<table>
+  <thead><tr><th>Comparison</th><th>What you see</th></tr></thead>
+  <tbody>
+    <tr><td>Working tree</td><td>Local work compared with <code>HEAD</code>, including staged and later edits.</td></tr>
+    <tr><td>Staged</td><td>The Git index compared with <code>HEAD</code>. The gutter maps staged lines into the open document.</td></tr>
+    <tr><td>Previous commit</td><td>The working tree compared with <code>HEAD~1</code>. This includes later local changes.</td></tr>
+    <tr><td>Branch point</td><td>The working tree compared with the common ancestor of <code>HEAD</code> and <code>main</code>, falling back to <code>origin/main</code>.</td></tr>
+    <tr><td>Commit or ref</td><td>The working tree compared with the local commit you specify by name or hash.</td></tr>
+    <tr><td>Last checkpoint</td><td>The working tree compared with your last saved review snapshot.</td></tr>
+  </tbody>
+</table>
+<p>The file list, navigation, gutter, Changed Functions and changed-line findings use the chosen comparison. Select a commit, previous commit or branch point again to refresh its base. Analysis still reads saved files when the comparison is staged.</p>
+
+<h2 id="checkpoint">Resume after a commit</h2>
+<ol>
+  <li>Save the files you have reviewed. Press <kbd>Ctrl+Shift+F8</kbd> to replace this workspace’s previous checkpoint and switch to the new comparison.</li>
+  <li>Make the next round of edits or let a contributor update the checkout. Open <strong>Git Changes</strong> to review the differences from the checkpoint.</li>
+  <li>After reopening the workspace, choose <strong>Last checkpoint</strong> to continue the same comparison.</li>
+</ol>
+<p>RevPad records the base commit and local copies of saved changes, including untracked files that Git does not ignore. Your files and Git index stay in place. Keep the base commit available locally. RevPad cannot create a checkpoint with changed symlinks, submodules or individual files over 256 MiB.</p>
+
+<h2 id="status">Read file status at a glance</h2>
+<p>The new workspace labels use words and color. <strong>New</strong> means the file is untracked. <strong>Added</strong> means Git has picked up a new file. <strong>Modified</strong>, <strong>Renamed</strong>, <strong>Deleted</strong> and <strong>Conflict</strong> describe changes to tracked files.</p>
+<figure>
+  <a href="workspace.png"><img src="workspace.png" width="700" height="308" alt="The dark workspace shows Deleted in red, Added in green, Modified in gold, Renamed in blue and New in teal."></a>
+  <figcaption>Linux development preview. Hover over a filename to see its full path, staging details and available line counts.</figcaption>
+</figure>
+
+<h2 id="progress">Track what you have read</h2>
+<p>Press <kbd>Ctrl+F9</kbd> to mark the current saved file reviewed and advance to the next unreviewed file. Use it again on a reviewed file to reopen it for review. Choose <strong>Toggle reviewed by filename</strong> for deleted files. <kbd>Ctrl+Shift+F9</kbd> hides or shows reviewed files.</p>
+<p>A checkmark means you reviewed this version. A circular arrow flags a file that has changed again. It returns to the list even when reviewed files are hidden. Progress belongs to the current workspace and comparison.</p>
+
+<h2 id="inspect">Inspect and revert a change</h2>
+<ul>
+  <li>Press <kbd>Ctrl+F7</kbd> to find a changed function by name or path. The search uses saved files.</li>
+  <li>Hover over the Git gutter next to a saved line to see the author, date, commit and subject.</li>
+  <li>Place the caret in a change and press <kbd>Ctrl+Shift+F7</kbd> to revert it in the editor. Undo with <kbd>Ctrl+Z</kbd>. The Git index stays intact. If staged and open versions differ, select <strong>Working tree</strong> before reverting.</li>
+</ul>
+
+<h2 id="notes">Keep local review notes</h2>
+<p>Press <kbd>Ctrl+F10</kbd> to write or edit a note at the current line. Submit an empty note to remove it. Press <kbd>Ctrl+Shift+F10</kbd> to copy the workspace notes as Markdown with relative paths and line numbers. Nothing is posted automatically.</p>
+<p>Line numbers follow edits saved from the open document. Check them again after external rewrites. Notes stay on this computer until you copy and share them.</p>
+
+<h2 id="tests">Run project tests</h2>
+<p>Save edits in a trusted project and press <kbd>Shift+F7</kbd>. CMake projects build before CTest runs with failure output. Make projects use <code>make test</code>, Rust uses <code>cargo test</code> and Go uses <code>go test ./...</code>. Double-click a reported file and line in <strong>Test Output</strong> to inspect a failure. Choose <strong>Stop tests</strong> to cancel.</p>

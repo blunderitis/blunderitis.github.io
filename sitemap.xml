@@ -2,4 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mandala-dev.github.io/</loc></url>
   <url><loc>https://mandala-dev.github.io/revpad/</loc></url>
+  <url><loc>https://mandala-dev.github.io/revpad/docs/</loc></url>
+  <url><loc>https://mandala-dev.github.io/revpad/docs/install/</loc></url>
+  <url><loc>https://mandala-dev.github.io/revpad/docs/workspaces/</loc></url>
+  <url><loc>https://mandala-dev.github.io/revpad/docs/git/</loc></url>
+  <url><loc>https://mandala-dev.github.io/revpad/docs/analysis/</loc></url>
+  <url><loc>https://mandala-dev.github.io/revpad/docs/cpp/</loc></url>
+  <url><loc>https://mandala-dev.github.io/revpad/docs/build/</loc></url>
+  <url><loc>https://mandala-dev.github.io/revpad/docs/editing/</loc></url>
+  <url><loc>https://mandala-dev.github.io/revpad/docs/shortcuts/</loc></url>
+  <url><loc>https://mandala-dev.github.io/revpad/docs/command-line/</loc></url>
+  <url><loc>https://mandala-dev.github.io/revpad/docs/troubleshooting/</loc></url>
+  <url><loc>https://mandala-dev.github.io/revpad/docs/source/</loc></url>
+  <url><loc>https://mandala-dev.github.io/revpad/docs/preview/</loc></url>
 </urlset>
