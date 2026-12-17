@@ -7,6 +7,8 @@ description: Download RevPad for Windows, Linux x64 or Apple Silicon. Check runt
 {% capture download %}https://github.com/mandala-dev/RevPad/releases/download/v{{ app.version }}/{% endcapture %}
 <p>Choose the package for your machine. You can edit text immediately. Install the extra tools below as you need them.</p>
 
+<aside>If you downloaded the first v2.0 build and <kbd>F1</kbd> doesn’t open the <a href="../">online guide</a>, download the updated package below. Both builds report version 2.0.0.0.</aside>
+
 <h2 id="windows">Windows</h2>
 <p><a href="{{ download }}{{ app.windows }}">Download the x64 installer</a>. Run <code>{{ app.windows }}</code>. For C and C++ definition lookup, select <strong>Install C/C++ navigation</strong> during setup to download clangd.</p>
 <p>The <a href="https://github.com/mandala-dev/RevPad/releases/tag/v{{ app.version }}">release page</a> also has standalone editor MSIs and portable ZIPs for x64, x86 and ARM64. For a portable copy, extract the ZIP into a writable directory and run <code>RevPad.exe</code>. For navigation, make <code>clangd.exe</code> available on <code>PATH</code> or put it under <code>clangd\bin</code> beside the editor.</p>

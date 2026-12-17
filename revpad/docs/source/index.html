@@ -1,14 +1,15 @@
 ---
 layout: revpad-docs
 title: Build RevPad from source
-description: Compile the RevPad editor on Windows, Linux or macOS from the release tag. Find the executable and run the GTK regression tests.
+description: Compile the RevPad editor on Windows, Linux or macOS from the published build’s source commit. Find the executable and run the GTK regression tests.
 ---
-<p>Use the tagged source to reproduce the published editor. To compile your own program inside RevPad, see <a href="../build/">Build a project</a>.</p>
+<p>The updated v{{ site.data.revpad.version }} packages include the F1 online help fix. The original tag points to the first build. Use the commit below to build the updated editor. To compile your own program inside RevPad, see <a href="../build/">Build a project</a>.</p>
 
 <h2 id="checkout">Get the release source</h2>
-<pre><code>git clone --branch v{{ site.data.revpad.version }} https://github.com/mandala-dev/RevPad.git
-cd RevPad</code></pre>
-<p>To try the latest development code, use <code>--branch main</code>. Run the commands below from the repository root.</p>
+<pre><code>git clone https://github.com/mandala-dev/RevPad.git
+cd RevPad
+git switch --detach {{ site.data.revpad.source_commit }}</code></pre>
+<p>To build the latest development code instead, skip the last command. Run the commands below from the repository root.</p>
 
 <h2 id="windows">Windows</h2>
 <p>Initialize the submodules, open <code>RevPad.sln</code> in Visual Studio 2022 with the C++ tools installed and build <strong>Release</strong> for <strong>x64</strong>.</p>
@@ -38,4 +39,4 @@ open build/macos/package/RevPad.app</code></pre>
 <p>Run the tests from a logged-in desktop with Git and ripgrep installed.</p>
 <pre><code>XDG_DATA_DIRS="$(brew --prefix)/share:/usr/local/share:/usr/share" \
   ctest --test-dir build/macos --output-on-failure</code></pre>
-<p>RevPad is developed with help from OpenAI Codex. See the <a href="https://github.com/mandala-dev/RevPad/tree/v{{ site.data.revpad.version }}">tagged source</a> for project credits, licensing and build scripts.</p>
+<p>RevPad is developed with help from OpenAI Codex. See the <a href="https://github.com/mandala-dev/RevPad/tree/{{ site.data.revpad.source_commit }}">release source</a> for project credits, licensing and build scripts.</p>

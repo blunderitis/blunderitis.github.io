@@ -1,5 +1,6 @@
 {
   "version": "2.0",
+  "source_commit": "d5df8d3546822eee7a366fc01cb13583c243a779",
   "windows": "RevPad-2.0-x64-Setup.exe",
   "linux": "RevPad-2.0-linux-x64.tar.gz",
   "mac": "RevPad-2.0-macos-arm64.zip",
