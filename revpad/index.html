@@ -17,8 +17,9 @@
     main { max-width: 77rem; margin: auto; padding: 1.5rem clamp(1rem, 5vw, 4rem) 3rem; }
     a { color: #a7ebac; text-underline-offset: .22em; }
     a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-    h1 { font-size: clamp(2.8rem, 8vw, 5rem); letter-spacing: -.07em; line-height: 1; margin: 2.4rem 0 .6rem; }
+    h1 { display: flex; align-items: center; gap: .16em; font-size: clamp(2.8rem, 8vw, 5rem); letter-spacing: -.07em; line-height: 1; margin: 2.4rem 0 .6rem; }
     p { max-width: 74ch; }
+    h1 img { width: .84em; max-width: 64px; border: 0; }
     .lead { font-size: clamp(1.05rem, 2vw, 1.45rem); margin: 0; }
     nav { display: flex; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
     .links { display: flex; flex-wrap: wrap; gap: .8rem 1.6rem; align-items: center; margin: 1.5rem 0; }
@@ -33,7 +34,7 @@
 <body>
   <main>
     <nav><a href="../">&larr; mandala-dev</a><a href="/revpad/docs/">Documentation &rarr;</a></nav>
-    <h1>RevPad</h1>
+    <h1><img src="icon.png" alt="" width="64" height="64">RevPad</h1>
     <p class="lead">A lightweight VS Code alternative for the moment someone asks you to review a patch.</p>
     <p>Open a Git checkout and start with the changed files. Press <kbd>F9</kbd> to step through edits, click a deletion marker to see what was removed, and fix a line right there. The diff updates as you type.</p>
     <p><a href="/revpad/docs/">Follow the first review guide</a> &middot; <a href="/revpad/docs/shortcuts/">Keyboard shortcuts</a> &middot; <a href="/revpad/docs/install/">Installation help</a></p>
@@ -46,9 +47,12 @@
       <a href="https://github.com/mandala-dev/RevPad">Source on GitHub</a>
     </div>
     <figure>
-      <a href="git-change-review.png"><img src="git-change-review.png" width="1030" height="386" alt="RevPad in no-ribbon mode. The Git Changes pane lists RetryPolicy.cpp and its test, and the editor highlights the new retry limit."></a>
-      <figcaption>The patch changes the retry limit. The gutter marks edited lines, and the blue highlights show exactly which expressions changed.</figcaption>
+      <a href="git-change-review.png"><img src="git-change-review.png" width="1030" height="386" alt="RevPad in no-ribbon mode. The Git Changes pane lists RetryPolicy.cpp and its test, and the editor highlights the new backoff limit."></a>
+      <figcaption>Two files need review. The highlighted lines raise the backoff limit to 12. Open the test to check what happens at that boundary.</figcaption>
     </figure>
+    <h2>Review the next round of edits</h2>
+    <p>Press <kbd>Ctrl+Shift+F8</kbd> to <a href="/revpad/docs/review/#checkpoint">save a checkpoint</a> before handing a patch back to a teammate or a coding agent. Even if the next edit comes in a new commit, you can see exactly what changed since your last pass. Mark files reviewed as you go. Files that change again return to the list.</p>
+    <p>Use <kbd>Alt+Shift+F8</kbd> to <a href="/revpad/docs/review/#signatures">compare function signatures</a> in C, C++, Rust and Go. Look up callers, leave line notes and copy the review as Markdown.</p>
     <h2>Check the lines you changed</h2>
     <p>If your VS Code review setup relies on several extensions, try the same patch in RevPad. <a href="/revpad/docs/analysis/">Code Review</a> brings Cppcheck findings for C and C++, Cargo Clippy warnings for Rust, and <code>go vet</code> diagnostics for Go into one list. In a Git workspace, it starts with findings on changed lines. Switch to the whole workspace when you want the broader picture.</p>
     <figure>
@@ -60,7 +64,7 @@
       <img src="RevPad-review.gif" loading="lazy" width="1160" height="680" alt="RevPad walks through a change in GitStatus.cpp, reveals a deleted conflict check, previews the new IsConflict function, and follows GitStatus.h to see which files include it.">
       <figcaption>A 22-second review of RevPad&#8217;s own C++ source.</figcaption>
     </figure>
-    <p>On Windows x64, select the optional clangd download during setup to enable <a href="/revpad/docs/cpp/">C/C++ symbol lookup</a>. F12 opens a definition and Shift+F12 lists references.</p>
+    <p>Run project tests with <kbd>Shift+F7</kbd> or <a href="/revpad/docs/build/#one-test">run a single Rust or Go test</a> with <kbd>Alt+Shift+F7</kbd>. For <a href="/revpad/docs/cpp/#symbols">definitions and references</a>, install clangd, rust-analyzer or gopls. Windows x64 setup offers clangd as an option.</p>
   </main>
 </body>
 </html>

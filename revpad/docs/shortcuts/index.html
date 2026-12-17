@@ -1,9 +1,26 @@
 ---
 layout: revpad-docs
 title: Keyboard shortcuts
-description: Look up RevPad shortcuts for Git review, builds, C++ navigation, workspace views, search and editing on Windows, Linux and macOS.
+description: Look up RevPad shortcuts for Git review, tests, builds, symbol navigation, workspace views, search and editing on Windows, Linux and macOS.
 ---
 <p>These are the default keys. The command palette lets you look up a command by name while the ribbon is hidden. On keyboards with media keys, you may need to hold <kbd>Fn</kbd> to send a function key.</p>
+
+<h2 id="tools">Review tools</h2>
+<p>On Mac use <kbd>Command</kbd> for <kbd>Ctrl</kbd> and <kbd>Option</kbd> for <kbd>Alt</kbd> in these review and test shortcuts.</p>
+<table>
+  <thead><tr><th>Keys</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>Ctrl+F8</kbd></td><td>Open <a href="../review/#compare">Review Tools</a> and choose a Git comparison.</td></tr>
+    <tr><td><kbd>Ctrl+Shift+F8</kbd></td><td>Save and select a <a href="../review/#checkpoint">checkpoint</a>.</td></tr>
+    <tr><td><kbd>Ctrl+F9</kbd></td><td>Mark the saved file reviewed and advance, or reopen a reviewed file.</td></tr>
+    <tr><td><kbd>Ctrl+Shift+F9</kbd></td><td>Hide or show <a href="../review/#progress">reviewed files</a>.</td></tr>
+    <tr><td><kbd>Ctrl+F7</kbd></td><td>Search changed functions by name or path.</td></tr>
+    <tr><td><kbd>Alt+Shift+F8</kbd></td><td>Compare <a href="../review/#signatures">function signatures</a>.</td></tr>
+    <tr><td><kbd>Ctrl+Shift+F7</kbd></td><td><a href="../review/#inspect">Revert the change at the caret</a> in the editor.</td></tr>
+    <tr><td><kbd>Ctrl+F10</kbd></td><td>Add or edit a local line note.</td></tr>
+    <tr><td><kbd>Ctrl+Shift+F10</kbd></td><td>Copy <a href="../review/#notes">workspace notes</a> as Markdown.</td></tr>
+  </tbody>
+</table>
 
 <h2 id="review">Review and build</h2>
 <table>
@@ -12,11 +29,13 @@ description: Look up RevPad shortcuts for Git review, builds, C++ navigation, wo
     <tr><td><kbd>F9</kbd> / <kbd>F10</kbd></td><td>Next or previous <a href="../git/#navigation">change in this file</a>. Stops at the end.</td></tr>
     <tr><td><kbd>Shift+F9</kbd> / <kbd>Shift+F10</kbd></td><td>Next or previous changed file. Wraps and skips deletions.</td></tr>
     <tr><td><kbd>F7</kbd></td><td><a href="../build/">Build Project</a>. Use <kbd>Enter</kbd> on a diagnostic to open the line.</td></tr>
+    <tr><td><kbd>Shift+F7</kbd></td><td><a href="../build/#tests">Run the project tests</a>.</td></tr>
+    <tr><td><kbd>Alt+Shift+F7</kbd></td><td><a href="../build/#one-test">Run the Rust or Go test at the caret</a>.</td></tr>
     <tr><td><kbd>F8</kbd></td><td>Explore C/C++ file dependencies.</td></tr>
     <tr><td><kbd>F4</kbd></td><td>Switch between the source and header.</td></tr>
-    <tr><td><kbd>F12</kbd> or <kbd>F2</kbd></td><td>Go to a C/C++ definition using <a href="../cpp/#clangd">clangd</a>.</td></tr>
+    <tr><td><kbd>F12</kbd> or <kbd>F2</kbd></td><td>Open a <a href="../cpp/#symbols">C, C++, Rust or Go definition</a>.</td></tr>
     <tr><td><kbd>Alt+F12</kbd></td><td>Peek at a definition. Use <kbd>Option+F12</kbd> on Mac.</td></tr>
-    <tr><td><kbd>Shift+F12</kbd></td><td>Find references to a C/C++ symbol.</td></tr>
+    <tr><td><kbd>Shift+F12</kbd></td><td>Find references to a C, C++, Rust or Go symbol.</td></tr>
     <tr><td><kbd>Alt+←</kbd> / <kbd>Alt+→</kbd></td><td>Go back or forward in navigation history. Use Option on Mac.</td></tr>
   </tbody>
 </table>
@@ -56,4 +75,3 @@ description: Look up RevPad shortcuts for Git review, builds, C++ navigation, wo
     <tr><td><kbd>Alt+Shift+N</kbd></td><td><kbd>⌥⇧N</kbd></td><td>Toggle line numbers</td></tr>
   </tbody>
 </table>
-<p>Looking for the new review commands? See the <a href="../preview/">unreleased shortcut list</a> for builds from the main branch.</p>

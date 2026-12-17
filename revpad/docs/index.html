@@ -22,7 +22,7 @@ description: Walk through a local Git patch in RevPad. Find changed files, inspe
 </ol>
 <figure>
   <a href="../git-change-review.png"><img src="../git-change-review.png" width="1030" height="386" alt="The workspace lists RetryPolicy.cpp and its test. A blue mark points to the edited retry limit."></a>
-  <figcaption>In this project the retry limit changed in two places. Visit the test file to see which behavior the author expects.</figcaption>
+  <figcaption>In this project both the backoff limit and its test changed. Visit the test file to see which behavior the author expects.</figcaption>
 </figure>
 
 <h2 id="move">Read and edit the diff</h2>
@@ -31,4 +31,5 @@ description: Walk through a local Git patch in RevPad. Find changed files, inspe
 
 <h2 id="check">Check the result</h2>
 <p>Save your changes. In a project you trust, choose <strong>Main → Code Review</strong> to <a href="analysis/">check the changed lines</a>. For a buildable project, press <kbd>F7</kbd> and double-click a diagnostic to <a href="build/">open its source line</a>. The small example above is just a function and has no program entry point.</p>
-<aside>Prefer a compact window? Press <kbd>Ctrl</kbd> + <kbd>F1</kbd> to hide the ribbon. Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> to find a command by name. The <a href="shortcuts/">shortcut list</a> includes Mac bindings.</aside>
+<p>Ready to review another edit? Save a <a href="review/#checkpoint">checkpoint</a> with <kbd>Ctrl+Shift+F8</kbd>. Change the limit to <code>6</code> and save again. The comparison now shows the change from five to six. Choose <strong>Working tree</strong> in <strong>Review Tools</strong> to compare with the original three.</p>
+<aside>Prefer a compact window? Press <kbd>Ctrl</kbd> + <kbd>F1</kbd> to hide the ribbon. On Windows, the <strong>Ribbon</strong> checkbox beside the tabs remembers your choice. Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> to find a command by name. The <a href="shortcuts/">shortcut list</a> includes Mac bindings.</aside>

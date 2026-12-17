@@ -1,21 +1,21 @@
 {
-  "version": "1.9",
-  "windows": "RevPad-1.9-x64-Setup.exe",
-  "linux": "RevPad-1.9-linux-x64.tar.gz",
-  "mac": "RevPad-1.9-macos-arm64.zip",
+  "version": "2.0",
+  "windows": "RevPad-2.0-x64-Setup.exe",
+  "linux": "RevPad-2.0-linux-x64.tar.gz",
+  "mac": "RevPad-2.0-macos-arm64.zip",
   "topics": [
     {"group": "Start here", "label": "Your first review", "path": "/revpad/docs/"},
     {"label": "Installation", "path": "/revpad/docs/install/"},
     {"label": "Workspaces", "path": "/revpad/docs/workspaces/"},
     {"group": "Review code", "label": "Git changes", "path": "/revpad/docs/git/"},
+    {"label": "Review tools", "path": "/revpad/docs/review/"},
     {"label": "Code analysis", "path": "/revpad/docs/analysis/"},
-    {"label": "C and C++ navigation", "path": "/revpad/docs/cpp/"},
-    {"label": "Build a project", "path": "/revpad/docs/build/"},
+    {"label": "Definitions and references", "path": "/revpad/docs/cpp/"},
+    {"label": "Build and test", "path": "/revpad/docs/build/"},
     {"group": "Reference", "label": "Editing and recovery", "path": "/revpad/docs/editing/"},
     {"label": "Keyboard shortcuts", "path": "/revpad/docs/shortcuts/"},
     {"label": "Command line", "path": "/revpad/docs/command-line/"},
     {"label": "Troubleshooting", "path": "/revpad/docs/troubleshooting/"},
-    {"label": "Build RevPad from source", "path": "/revpad/docs/source/"},
-    {"group": "Unreleased", "label": "Review tools and tests", "path": "/revpad/docs/preview/"}
+    {"label": "Build RevPad from source", "path": "/revpad/docs/source/"}
   ]
 }

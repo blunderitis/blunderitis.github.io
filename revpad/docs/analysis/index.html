@@ -15,7 +15,7 @@ description: Use RevPad Code Review to compare duplicate functions and inspect C
 <aside class="caution">Use project tools only in checkouts you trust. Cargo can run build scripts while Clippy is analyzing the project.</aside>
 
 <h2 id="filter">Understand the filter</h2>
-<p>In Git workspaces the initial list focuses on changed lines. A warning elsewhere in an edited file can still be hidden. Select <strong>Show all findings</strong> to look at the entire scan, including unchanged code.</p>
+<p>In Git workspaces the initial list focuses on changed lines in the <a href="../review/#compare">selected comparison</a>. Analysis reads saved files even when you compare staged changes. A warning elsewhere in an edited file can still be hidden. Select <strong>Show all findings</strong> to look at the entire scan, including unchanged code.</p>
 <p>The review includes supported tracked files and untracked files that Git does not ignore. For filtering purposes, a new untracked file counts as changed throughout. Outside Git, review the full results.</p>
 
 <h2 id="cpp">C and C++</h2>

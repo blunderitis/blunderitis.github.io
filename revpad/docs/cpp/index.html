@@ -1,11 +1,18 @@
 ---
 layout: revpad-docs
-title: Navigate C and C++ code
-description: Find definitions and references with clangd, switch between source and header files, and trace direct and indirect include dependencies in RevPad.
+title: Find definitions and references
+description: Navigate C, C++, Rust and Go with clangd, rust-analyzer and gopls in RevPad. Trace C++ include dependencies and see callers of a changed function.
 ---
-<p>Use the dependency diagram to see which files include a header. Use clangd to follow a symbol to its definition or locate its callers.</p>
+<p>Put the caret on a function name and press <kbd>F12</kbd> to open its definition or <kbd>Shift+F12</kbd> to find callers. RevPad chooses a language server for the saved file. Install that server on the <a href="../install/#tools">PATH available to RevPad</a>.</p>
 
-<h2 id="includes">Trace includes</h2>
+<h2 id="rust-go">Set up Rust and Go navigation</h2>
+<ul>
+  <li><strong>Rust</strong> uses <a href="https://rust-analyzer.github.io/book/installation.html">rust-analyzer</a>. Open the Cargo project and allow time for the first lookup to load metadata. RevPad disables build scripts and procedural macros during navigation, so some generated symbols may be missing.</li>
+  <li><strong>Go</strong> uses <a href="https://go.dev/gopls/">gopls</a>. Open a module with <code>go.mod</code> or a workspace with <code>go.work</code>.</li>
+</ul>
+<p>Check the installation with <code>rust-analyzer --version</code> or <code>gopls version</code>. You can <a href="../review/#signatures">compare signatures</a> and <a href="../build/#one-test">run a test</a> without either server.</p>
+
+<h2 id="includes">Trace C and C++ includes</h2>
 <ol>
   <li>Open a C or C++ file in the project workspace and press <kbd>F8</kbd> for <strong>File Dependencies</strong>.</li>
   <li>Follow outgoing relationships to read the headers this file includes. For a header change, follow incoming relationships to see which other files depend on it.</li>
@@ -14,7 +21,7 @@ description: Find definitions and references with clangd, switch between source 
 <p>For example, if <code>client.cpp</code> includes <code>policy.h</code> and that header includes <code>limits.h</code>, changing a constant in <code>limits.h</code> can affect <code>client.cpp</code>. Inspect incoming includes before changing its meaning.</p>
 <p>Press <kbd>F4</kbd> for <strong>Corresponding File</strong> to switch between a source and its matching header. To browse signatures in the current document, open <strong>Functions</strong> from the main ribbon or command palette.</p>
 
-<h2 id="clangd">Set up clangd</h2>
+<h2 id="clangd">Set up clangd for C and C++</h2>
 <p>Check <code>clangd --version</code> for a separately installed copy. On Windows x64, the installer also offers <strong>Install C/C++ navigation</strong>. See <a href="../install/#tools">tools for each task</a> if you have the Clang compiler but the language server is missing.</p>
 <p>Give clangd the compile options used for the real project. For a CMake project using Ninja or Makefiles, configure it from the project root with compilation database export enabled.</p>
 <pre><code>cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON</code></pre>
@@ -30,4 +37,4 @@ description: Find definitions and references with clangd, switch between source 
     <tr><td>Back and forward</td><td>Use <kbd>Alt</kbd> + <kbd>←</kbd> or <kbd>Alt</kbd> + <kbd>→</kbd> to revisit a location.</td></tr>
   </tbody>
 </table>
-<p>If two overloads look alike, compare their full signatures and the argument types at the call site. If lookup fails even on a known symbol, <a href="../troubleshooting/#clangd">check the database and tool environment</a>.</p>
+<p>After changing an argument type, <a href="../review/#signatures">compare the old and new signatures</a> and inspect the callers. If lookup fails even on a known symbol, <a href="../troubleshooting/#clangd">check the database and tool environment</a>.</p>

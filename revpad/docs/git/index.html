@@ -3,20 +3,20 @@ layout: revpad-docs
 title: Read local Git changes
 description: Follow staged and unstaged changes in RevPad, step between changed lines and files with F9 and F10, and inspect deletions without leaving the editor.
 ---
-<p>RevPad compares the open document with the copy in <code>HEAD</code>, the current commit. The workspace shows changes Git can see on disk. A change you type can appear in the gutter before it appears in the workspace.</p>
+<p>By default, RevPad compares the open document with the copy in <code>HEAD</code>, the current commit. The workspace shows changes Git can see on disk. A change you type can appear in the gutter before it appears in the workspace.</p>
 
 <h2 id="files">Read the file list</h2>
 <p>Open the checkout as a <a href="../workspaces/#views">workspace</a> and select <strong>Git Changes</strong>. This view includes staged, unstaged and untracked files. Git ignores some files according to the checkout’s ignore rules.</p>
-<p>In v{{ site.data.revpad.version }} these common status letters may appear beside filenames. Linux and Mac can show two letters when both the index and the working copy differ.</p>
+<p>Hover over a filename to see its full path, staging details and available line counts. A colored label describes the change.</p>
 <table>
-  <thead><tr><th>Mark</th><th>Meaning</th></tr></thead>
+  <thead><tr><th>Label</th><th>Meaning</th></tr></thead>
   <tbody>
-    <tr><td><code>M</code></td><td>Modified. A tracked file has edits.</td></tr>
-    <tr><td><code>A</code></td><td>Added. Git tracks a new file.</td></tr>
-    <tr><td><code>?</code></td><td>Untracked. The file is local and Git has yet to add it.</td></tr>
-    <tr><td><code>D</code></td><td>Deleted. The file was removed.</td></tr>
-    <tr><td><code>R</code></td><td>Renamed. Git matched the file to its earlier path.</td></tr>
-    <tr><td><code>U</code> or <code>!</code></td><td>Conflict. Inspect the merge state with <code>git status</code>.</td></tr>
+    <tr><td>Modified</td><td>A tracked file has edits.</td></tr>
+    <tr><td>Added</td><td>Git tracks a new file.</td></tr>
+    <tr><td>New</td><td>The file exists locally and is still untracked.</td></tr>
+    <tr><td>Deleted</td><td>A tracked file was removed.</td></tr>
+    <tr><td>Renamed</td><td>Git matched the file to its earlier path.</td></tr>
+    <tr><td>Conflict</td><td>Inspect the merge state with <code>git status</code>.</td></tr>
   </tbody>
 </table>
 
@@ -27,6 +27,7 @@ description: Follow staged and unstaged changes in RevPad, step between changed 
   <li><strong>Blue</strong> marks an edited line. Highlights inside the line identify changed text.</li>
   <li><strong>Red arrows</strong> mark removed lines. Click an arrow to read the old text. Scrolling or moving to the next change dismisses the preview.</li>
 </ul>
+<p>Hover over the gutter beside a saved line to see the author, date, commit and subject. Right-click to leave a <a href="../review/#notes">line note</a> or revert the change in the editor.</p>
 <p>An untracked file has no committed copy. It can appear in the file list without line highlights. To inspect just the staged patch from the terminal, use <code>git diff --cached</code>.</p>
 
 <h2 id="navigation">Navigate a patch</h2>
@@ -42,4 +43,4 @@ description: Follow staged and unstaged changes in RevPad, step between changed 
 
 <h2 id="save">Check the saved version</h2>
 <p>Save an edit before running <a href="../analysis/">Code Review</a> or a <a href="../build/">build</a>. After a commit, allow a moment for the file list and gutter to refresh. To see the patch outside RevPad, run <code>git diff HEAD</code> in a checkout with a commit.</p>
-<aside>Building from the main branch? The <a href="../preview/">unreleased review tools</a> also compare against staged changes, a particular commit or a saved checkpoint.</aside>
+<aside>Press <kbd>Ctrl+F8</kbd> to switch comparisons. <a href="../review/">Review Tools</a> can show staged changes, compare against a branch point or checkpoint, and track the files you’ve reviewed.</aside>

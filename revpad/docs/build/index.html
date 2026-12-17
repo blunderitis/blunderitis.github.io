@@ -1,7 +1,7 @@
 ---
 layout: revpad-docs
-title: Build a project
-description: Build C, C++, Rust and Go projects from RevPad with F7. Choose a CMake build directory and navigate from compiler diagnostics to source lines.
+title: Build and test a project
+description: Build C, C++, Rust and Go projects with F7, run a test suite or one Rust or Go test, and jump to a failure in RevPad.
 ---
 <p>Save your edits, focus a source file in the project and press <kbd>F7</kbd>. RevPad opens <strong>Build Output</strong> and shows the command it runs. To compile the editor itself, see <a href="../source/">Build RevPad from source</a>.</p>
 <aside class="caution">Build commands can execute code supplied by the project. Build only projects you trust.</aside>
@@ -32,6 +32,24 @@ cmake --build build</code></pre>
 <h2 id="diagnostics">Jump to a diagnostic</h2>
 <p>Double-click a row that has a file and line, or select it and press <kbd>Enter</kbd>. A diagnostic such as <code>src/parser.cpp:37:12: error: expected expression</code> takes you to the source line. Fix the earliest relevant error, save and build again. Later errors can follow from the first one.</p>
 <p>A linker failure or missing build tool may have no source location. Read the command and messages above it. Use <strong>Stop build</strong> to cancel a build in progress.</p>
+
+<h2 id="tests">Run the project tests</h2>
+<p>Save your changes and press <kbd>Shift+F7</kbd> in a trusted project. Check the command in <strong>Test Output</strong> to confirm which project RevPad selected.</p>
+<ul>
+  <li><strong>CMake</strong> builds the targets and runs CTest with failure output.</li>
+  <li><strong>Make</strong> runs <code>make test</code> and needs a <code>test</code> target.</li>
+  <li><strong>Rust</strong> runs <code>cargo test</code>.</li>
+  <li><strong>Go</strong> runs <code>go test ./...</code>.</li>
+</ul>
+<p>Double-click a reported file and line to inspect a failure. Choose <strong>Stop tests</strong> to cancel a run.</p>
+
+<h2 id="one-test">Run one Rust or Go test</h2>
+<p>Save the test file and place the caret inside the function. Press <kbd>Alt+Shift+F7</kbd> or <kbd>Option+Shift+F7</kbd> on Mac. This uses the project toolchain and works without a language server.</p>
+<ul>
+  <li>For a Rust <code>#[test]</code>, RevPad looks up the module-qualified name and asks Cargo for an exact match. If several tests share the name, RevPad stops. Give the test a distinct name or run the suite.</li>
+  <li>For a Go <code>Test…</code> function in a <code>_test.go</code> file, RevPad runs the test and its subtests in the current package with caching disabled.</li>
+</ul>
+<p>Check the result in Test Output. A skipped or excluded test does not count as a pass. Run the full suite with <kbd>Shift+F7</kbd> after the focused test passes.</p>
 
 <h2 id="standalone">Compile a single file</h2>
 <p>When no supported project is found, open a standalone program with an entry point. RevPad can run <code>rustc</code> for Rust, <code>go build</code> for Go, or a C/C++ compiler. On Windows that compiler is <code>cl</code>. On Linux and Mac it looks for <code>cc</code> or <code>c++</code> and can fall back to Clang. Output goes in <code>build/</code> next to the file.</p>

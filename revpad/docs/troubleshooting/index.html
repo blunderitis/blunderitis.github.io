@@ -16,8 +16,11 @@ description: Diagnose a missing clangd or Cppcheck engine, an empty Git Changes 
   <li>If the server starts but cannot resolve a symbol, open the project root and check the <a href="../cpp/#clangd">compilation database</a>. Build generated headers and confirm that the SDK paths in the database exist on this machine.</li>
 </ol>
 
+<h2 id="rust-go">Rust or Go definitions are missing</h2>
+<p>Check <code>rust-analyzer --version</code> or <code>gopls version</code> and restart RevPad after changing your environment. Open the project root and try a function defined in a saved file. See <a href="../cpp/#rust-go">Rust and Go navigation</a> for the metadata and generated code limitations.</p>
+
 <h2 id="git">Git Changes is empty</h2>
-<p>Check the active workspace header and run these commands from that folder.</p>
+<p>Check the active workspace header. Press <kbd>Ctrl+F8</kbd> and choose <strong>Working tree</strong> to check against <code>HEAD</code>. Use <kbd>Ctrl+Shift+F9</kbd> if reviewed files are hidden. Run these commands from the workspace folder.</p>
 <pre><code>git rev-parse --show-toplevel
 git status --short -- .</code></pre>
 <p>Only new untracked files? RevPad starts this folder in <strong>All Files</strong>. Select <a href="../workspaces/#views">Git Changes</a> manually. If an edit is still in an unsaved tab, save it before checking the file list.</p>

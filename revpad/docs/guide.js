@@ -68,13 +68,12 @@ async function readChapter(link) {
     doc = new DOMParser().parseFromString(await response.text(), 'text/html');
   }
   const sections = [];
-  const preview = doc.querySelector('.edition').textContent.includes('Unreleased');
   for (const child of doc.querySelector('article').children) {
     if (child.matches('h1,h2')) {
       const title = child.textContent;
       sections.push({
         title,
-        chapter: (preview ? 'Unreleased · ' : '') + link.textContent,
+        chapter: link.textContent,
         href: link.href + (child.id ? '#' + child.id : ''),
         text: (link.textContent + ' ' + title).toLowerCase()
       });
