@@ -1,7 +1,7 @@
 ---
 layout: revpad-docs
 title: Editing and recovery
-description: Use the RevPad command palette and Preferences, find and replace text, control encoding and line endings, and restore sessions and unsaved drafts.
+description: Edit Scheme scripts and libraries, choose syntax highlighting, find and replace text, reopen saved tabs and recover unsaved drafts in RevPad.
 ---
 <p>Use the ribbon to discover commands or switch to the compact bar. Your shortcuts still work when the ribbon is hidden.</p>
 
@@ -15,6 +15,15 @@ description: Use the RevPad command palette and Preferences, find and replace te
 </ul>
 <p>On Mac use <kbd>Command</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> for commands and <kbd>Command</kbd> + <kbd>Option</kbd> + <kbd>,</kbd> for Preferences.</p>
 
+<h2 id="scheme">Edit Scheme scripts and libraries</h2>
+<p>Open a <code>.scm</code> script or a <code>.sld</code> library. The status bar shows <strong>Scheme</strong>. In dark mode, the colors for forms, names, strings and comments draw on VS Code’s Dark+ theme for Clojure.</p>
+<figure>
+  <a href="scheme.png"><img src="scheme.png" width="792" height="365" alt="RevPad highlights a Scheme script that imports a geometry library, translates a point and scales its coordinates."></a>
+  <figcaption>The library and its example script are open in separate tabs. Check the language in the bottom right corner.</figcaption>
+</figure>
+<p>When the filename and extension give no hint, RevPad checks the first 8 KiB for an interpreter line such as <code>#!/usr/bin/env guile</code> or distinctive forms such as <code>(define-library …)</code>. It can also detect C, C++, Rust, Go and Python this way.</p>
+<p>Press <kbd>F9</kbd> and <kbd>F10</kbd> to step through changes. You can <a href="../review/#checkpoint">save a checkpoint</a> and review the next edits without installing a Scheme interpreter.</p>
+
 <h2 id="find">Find and replace</h2>
 <p>Press <kbd>Ctrl</kbd> + <kbd>F</kbd> to search the current document. <kbd>F3</kbd> moves to the next match and <kbd>Shift</kbd> + <kbd>F3</kbd> goes back. Use <kbd>Ctrl</kbd> + <kbd>H</kbd> for Replace, or <kbd>Command</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd> on macOS.</p>
 <p>On Linux or Mac, enable <strong>Regex</strong> and try finding <code>retry_([0-9]+)</code> and replacing it with <code>attempt_\1</code>. A match such as <code>retry_12</code> becomes <code>attempt_12</code>. Check one replacement before using <strong>Replace All</strong> across the document.</p>
@@ -25,8 +34,13 @@ description: Use the RevPad command palette and Preferences, find and replace te
 <p>If many unrelated lines light up in the Git gutter, check the line endings before saving a second time. Compare the patch in <a href="../git/">Git Changes</a>.</p>
 
 <h2 id="sessions">Reopen tabs and sessions</h2>
-<p>On Linux and Mac, <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> reopens a closed tab. Use <kbd>Command</kbd> on Mac. Choose <strong>Other → Load Last Session</strong> to restore files, selections, active tab and workspace from your last clean exit. Enable <strong>Load Session on Start</strong> to do this automatically when launching without file arguments.</p>
-<p>The <a href="../workspaces/#recent">workspace list</a> is remembered separately. You can reopen a project without restoring every tab you had open.</p>
+<p>By default, when you start RevPad without specifying files, it reopens the saved files from your previous session and selects the tab you were using. Missing files are skipped.</p>
+<p>To start with a clean tab, open <a href="#preferences">Preferences</a>, search for <strong>Reopen Saved Tabs on Startup</strong> and clear the checkbox. RevPad remembers your choice. Your <a href="../workspaces/#recent">workspace list</a> and <a href="#drafts">unsaved drafts</a> are handled separately.</p>
+<figure>
+  <a href="tabs.png"><img src="tabs.png" width="560" height="68" alt="Searching Preferences for saved tabs shows Reopen Saved Tabs on Startup checked."></a>
+  <figcaption>Search for <strong>saved tabs</strong> in Preferences to find the switch.</figcaption>
+</figure>
+<p>On Linux and Mac, choose <strong>Other → Load Last Session</strong> to restore the previous session manually. To reopen a single closed tab, press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> on Linux or <kbd>Command</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> on Mac.</p>
 
 <h2 id="drafts">Recover unsaved work</h2>
 <p>RevPad snapshots modified documents about every five seconds, including untitled tabs. On Linux and Mac choose <strong>Keep Draft</strong> when closing if you plan to continue later. Saving or explicitly discarding the draft clears the recovery copy.</p>

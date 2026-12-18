@@ -5,6 +5,9 @@ description: Diagnose a missing clangd or Cppcheck engine, an empty Git Changes 
 ---
 <p>Start with the command that failed. Run the matching tool from the project directory and compare its output with the message in RevPad.</p>
 
+<h2 id="tabs">Files reopen when I start RevPad</h2>
+<p>To keep your workspace list and start without the previous session’s files, clear <a href="../editing/#sessions">Reopen Saved Tabs on Startup</a> in Preferences. Unsaved drafts still use <a href="../editing/#drafts">draft recovery</a>.</p>
+
 <h2 id="tools">A tool works only in the terminal</h2>
 <p>A desktop launcher and a terminal can have different search paths. Quit RevPad, open a terminal where the tool works and start a fresh copy from there. On Linux, <code>revpad --multiple .</code> ensures the request reaches that new process.</p>
 <p>Check the exact executable. For example, folder search on Linux and Mac uses <code>rg</code>, review of Rust uses <code>cargo clippy</code>, and Git integration uses <code>git</code>. If starting from a terminal fixes it, make the tool available to the desktop session and relaunch the editor.</p>

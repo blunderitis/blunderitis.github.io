@@ -1,9 +1,9 @@
 {
-  "version": "2.0",
-  "source_commit": "d5df8d3546822eee7a366fc01cb13583c243a779",
-  "windows": "RevPad-2.0-x64-Setup.exe",
-  "linux": "RevPad-2.0-linux-x64.tar.gz",
-  "mac": "RevPad-2.0-macos-arm64.zip",
+  "version": "2.1",
+  "source_commit": "1f00ae73599c0222eea6ea57ea0002f1c3e770a4",
+  "windows": "RevPad-2.1-x64-Setup.exe",
+  "linux": "RevPad-2.1-linux-x64.tar.gz",
+  "mac": "RevPad-2.1-macos-arm64.zip",
   "topics": [
     {"group": "Start here", "label": "Your first review", "path": "/revpad/docs/"},
     {"label": "Installation", "path": "/revpad/docs/install/"},

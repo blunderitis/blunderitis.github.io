@@ -16,6 +16,10 @@ description: Open several project folders in RevPad, switch the active Git works
   <li>Check the active header before using <kbd>Shift</kbd> + <kbd>F9</kbd>. Changed-file navigation follows the active workspace, even if a tab from another project still has focus.</li>
 </ol>
 
+<h2 id="close">Close a workspace</h2>
+<p>Click the <strong>×</strong> at the right end of the folder header. This removes the folder from the pane. Its files stay on disk, its open tabs stay open and the folder remains in <strong>Open Recent</strong>.</p>
+<p>If you close the active folder, RevPad switches to the most recently used remaining folder. Closing the last one hides the pane. Open a folder to bring it back.</p>
+
 <h2 id="views">Choose a file view</h2>
 <p>RevPad checks for staged and unstaged changes to tracked files when it opens a folder. A tracked edit selects <strong>Git Changes</strong>. A clean checkout, a directory outside Git or a checkout with only untracked files opens in <strong>All Files</strong>.</p>
 <ul>
@@ -28,4 +32,4 @@ description: Open several project folders in RevPad, switch the active Git works
 
 <h2 id="recent">Reopen a project</h2>
 <p>Press <kbd>Ctrl</kbd> + <kbd>R</kbd> for <strong>Open Recent</strong>. Folders come first, followed by files. Pinned entries appear at the top of each group.</p>
-<p>On restart, RevPad restores the folders it can still find and silently drops missing paths. A folder supplied on the <a href="../command-line/">command line</a> takes precedence. To also restore open files, see <a href="../editing/#sessions">sessions and drafts</a>.</p>
+<p>On restart, RevPad restores the folders it can still find and silently drops missing paths. A folder supplied on the <a href="../command-line/">command line</a> takes precedence. RevPad also <a href="../editing/#sessions">reopens saved tabs</a> by default. You can turn this off independently in Preferences.</p>

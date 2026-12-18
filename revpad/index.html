@@ -8,7 +8,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RevPad &mdash; a lightweight VS Code alternative for Git review</title>
-  <meta name="description" content="Review local Git changes in C, C++, Rust, and Go. Step through a patch, check findings on changed lines, and jump from a build error to its source.">
+  <meta name="description" content="Review local Git changes in C, C++, Rust, Go, and Scheme. Step through a patch, check findings on changed lines, and jump from a build error to its source.">
   <link rel="canonical" href="https://mandala-dev.github.io/revpad/">
   <link rel="icon" href="/revpad/icon.png">
   <style>
@@ -36,7 +36,7 @@
     <nav><a href="../">&larr; mandala-dev</a><a href="/revpad/docs/">Documentation &rarr;</a></nav>
     <h1><img src="icon.png" alt="" width="64" height="64">RevPad</h1>
     <p class="lead">A lightweight VS Code alternative for the moment someone asks you to review a patch.</p>
-    <p>Open a Git checkout and start with the changed files. Press <kbd>F9</kbd> to step through edits, click a deletion marker to see what was removed, and fix a line right there. The diff updates as you type.</p>
+    <p>Review C, C++, Rust, Go, and <a href="/revpad/docs/editing/#scheme">Scheme</a> in a local Git checkout. Start with the changed files. Press <kbd>F9</kbd> to step through edits, click a deletion marker to see what was removed, and fix a line right there. The diff updates as you type.</p>
     <p><a href="/revpad/docs/">Open the user guide</a> (<kbd>F1</kbd>) &middot; <a href="/revpad/docs/shortcuts/">Keyboard shortcuts</a> &middot; <a href="/revpad/docs/install/">Installation help</a></p>
     <h2>Get RevPad v{{ app.version }}</h2>
     <div class="links">
@@ -50,6 +50,8 @@
       <a href="git-change-review.png"><img src="git-change-review.png" width="1030" height="386" alt="RevPad in no-ribbon mode. The Git Changes pane lists RetryPolicy.cpp and its test, and the editor highlights the new backoff limit."></a>
       <figcaption>Two files need review. The highlighted lines raise the backoff limit to 12. Open the test to check what happens at that boundary.</figcaption>
     </figure>
+    <h2>Pick up where you left off</h2>
+    <p>RevPad <a href="/revpad/docs/editing/#sessions">reopens your saved tabs</a> by default. Keep several projects in the workspace pane and click the × on a folder to <a href="/revpad/docs/workspaces/#close">remove it from the list</a> while keeping its tabs open.</p>
     <h2>Review the next round of edits</h2>
     <p>Press <kbd>Ctrl+Shift+F8</kbd> to <a href="/revpad/docs/review/#checkpoint">save a checkpoint</a> before handing a patch back to a teammate or a coding agent. Even if the next edit comes in a new commit, you can see exactly what changed since your last pass. Mark files reviewed as you go. Files that change again return to the list.</p>
     <p>Use <kbd>Alt+Shift+F8</kbd> to <a href="/revpad/docs/review/#signatures">compare function signatures</a> in C, C++, Rust and Go. Look up callers, leave line notes and copy the review as Markdown.</p>
