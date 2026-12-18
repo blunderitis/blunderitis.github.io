@@ -46,7 +46,10 @@ description: Compare Git revisions and function signatures, save checkpoints, tr
   <li>Place the caret in a change and press <kbd>Ctrl+Shift+F7</kbd> to revert it in the editor. Undo with <kbd>Ctrl+Z</kbd>. The Git index stays intact. If staged and open versions differ, select <strong>Working tree</strong> before reverting.</li>
 </ul>
 
+<p>For a changed image, open the file in Git Changes to <a href="../git/#images">compare revisions side by side</a>.</p>
+
 <h2 id="signatures">Compare function signatures</h2>
+<p>For Scheme, <a href="../scheme/#review">compare declarations and exports</a> and jump to potential callers in other files.</p>
 <p>Save your changes and press <kbd>Alt+Shift+F8</kbd> to compare C, C++, Rust and Go declarations. Search for a function, file or type on either side of the change. Try the old type to find every place it disappeared.</p>
 <figure>
   <a href="signatures.png"><img src="signatures.png" loading="lazy" width="1030" height="570" alt="Signature Changes shows max_retries changing its argument and return type from u8 to u32 alongside edits to a Go method and a C++ declaration."></a>
@@ -54,7 +57,7 @@ description: Compare Git revisions and function signatures, save checkpoints, tr
 </figure>
 <p>Open the new declaration, put the caret on its name and press <kbd>Shift+F12</kbd> to <a href="../cpp/#symbols">inspect callers</a>. Add a note with <kbd>Ctrl+F10</kbd> or <a href="../build/#one-test">run a test</a> for the boundary you want to check.</p>
 <p>The comparison includes multiline declarations. Removed functions remain visible. Ambiguous overloads can appear as separate removals and additions. The editor’s function patterns can miss complex declarations and macros. In staged mode the comparison uses the index. Opening a result takes you to the working file, where the line may have moved.</p>
-<p>RevPad skips binary files and individual versions over 8 MiB. For more than 64 MiB of combined source text, open a smaller workspace folder.</p>
+<p>Signature Changes skips binary files and individual versions over 8 MiB. For more than 64 MiB of combined source text, open a smaller workspace folder.</p>
 
 <h2 id="notes">Keep local review notes</h2>
 <p>Press <kbd>Ctrl+F10</kbd> to write or edit a note at the current line. Submit an empty note to remove it. Press <kbd>Ctrl+Shift+F10</kbd> to copy the workspace notes as Markdown with relative paths and line numbers. Nothing is posted automatically.</p>

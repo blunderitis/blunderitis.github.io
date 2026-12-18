@@ -1,0 +1,64 @@
+---
+layout: revpad-docs
+title: Edit and review Scheme
+description: Evaluate Scheme in RevPad’s workspace console, inspect a result at the caret, test scripts and find callers affected by a change to a library.
+---
+<p>Open a <code>.scm</code> script or a <code>.sld</code> library. You can edit, navigate and review Scheme without an interpreter. To run code, use the built-in console with <a href="#install">Plague Scheme</a>.</p>
+<p>On Mac, use <kbd>Command</kbd> for <kbd>Ctrl</kbd> and <kbd>Option</kbd> for <kbd>Alt</kbd>. See the <a href="../shortcuts/#scheme">Scheme shortcut list</a>.</p>
+
+<h2 id="console">Try an expression</h2>
+<p>Save a new file as <code>squares.scm</code> or choose <strong>Scheme</strong> as the syntax language in a blank tab. Paste this example and press <kbd>Ctrl+Shift+Enter</kbd> to evaluate the whole document, including unsaved edits.</p>
+<pre><code>(import (scheme base) (scheme write))
+
+(define (squared n)
+  (* n n))
+
+(define (sum-of-squares numbers)
+  (apply + (map squared numbers)))
+
+(define sample '(3 4 5))
+(display (map squared sample))
+(newline)
+
+(sum-of-squares sample)</code></pre>
+<p>On first use, choose <strong>Install</strong> or select a compatible interpreter. The console prints <code>(9 16 25)</code> and shows the value <code>50</code>. Try another list in the console and press <kbd>Enter</kbd>.</p>
+<pre><code>(sum-of-squares '(5 12))</code></pre>
+<figure>
+  <a href="scheme-console.png"><img src="scheme-console.png" width="880" height="575" alt="The console under squares.scm shows the printed list, the result 50 and a second call returning 169."></a>
+  <figcaption>The second call returns 169. The workspace remembers the definitions from the editor.</figcaption>
+</figure>
+<p>Change <code>(* n n)</code> to <code>(+ n n)</code> and press <kbd>Alt+Shift+F7</kbd> inside <code>squared</code> to replace that definition. Repeat the console call. You should get <code>34</code>. Undo the edit and evaluate the definition again to restore the original behavior.</p>
+
+<h2 id="install">Choose an interpreter</h2>
+<p>Open the command palette with <kbd>Ctrl+Shift+P</kbd>. You can switch tools here later.</p>
+<ul>
+  <li><strong>Install Plague Scheme</strong> downloads the <a href="https://github.com/mandala-dev/plague-scheme/releases/tag/editor-v1">editor-v1 package</a> for your platform. RevPad uses <code>curl</code> and <code>tar</code> and verifies the archive’s SHA-256 checksum. The tools go under <code>scheme/editor-v1</code> in RevPad’s data directory. Portable Windows builds keep them beside the editor.</li>
+  <li><strong>Choose Scheme Interpreter</strong> lets you select an existing <code>pscm-eval</code> with <code>--editor</code> support. Keep the matching <code>pscm</code> beside it to generate C. RevPad checks your selection, the downloaded tools and then <code>PATH</code>.</li>
+</ul>
+<p>On the first Windows prompt choose <strong>Yes</strong> to install or <strong>No</strong> to pick the executable. Packages cover Windows x86, x64 and ARM64, Linux x64 and Apple Silicon. The Mac tools are ad hoc signed and have no Apple notarization.</p>
+<aside class="caution">Only evaluate code you trust. Scheme runs in a separate process with your account’s file permissions.</aside>
+
+<h2 id="inspect">Inspect and rerun code</h2>
+<ul>
+  <li><kbd>Ctrl+Enter</kbd> evaluates the selection or the expression around the caret. <kbd>Alt+Enter</kbd> shows the result at the caret. Use the line button on a source error to jump to it.</li>
+  <li><kbd>Ctrl+Shift+F6</kbd> hides or shows the console. Each workspace keeps its own session. Without a workspace, the script’s folder identifies the session.</li>
+  <li><strong>Clear</strong> removes visible history. <strong>Reset</strong> forgets definitions. <strong>Stop</strong> interrupts running code and ends that evaluator session. Quitting RevPad or switching interpreters also ends the session.</li>
+  <li><kbd>Ctrl+F6</kbd> runs the buffer in a fresh process. Use <code>display</code> or <code>write</code> for output.</li>
+</ul>
+<p>A console form can span several lines. A Scheme <code>read</code> on standard input sees end of file. Evaluation has a 30-second timeout, a five-million-step budget and a 1 MiB submission limit including source offsets. Plague Scheme limits individual standalone source files, libraries and includes to 64 KiB.</p>
+
+<h2 id="navigation">Navigate a library</h2>
+<p>RevPad indents forms and colors nested parentheses. Press <kbd>Ctrl+Alt+Up</kbd> to select the enclosing form. Repeat to expand it. Type a space after a procedure name for its argument list. Completion uses the open buffer and a background index of the workspace.</p>
+<p>Use <kbd>F12</kbd> to open a definition or follow an imported library, <kbd>Alt+F12</kbd> to preview a signature or built-in help and <kbd>Shift+F12</kbd> to list references. Press <kbd>Ctrl+Alt+G</kbd> to check the structure of the current buffer without running it.</p>
+
+<h2 id="review">Check a changed procedure and its callers</h2>
+<p>Save your changes. Press <kbd>Ctrl+F7</kbd> to list changed definitions, macros, libraries and exports. Use <kbd>Alt+Shift+F8</kbd> for <a href="../review/#signatures">Signature Changes</a>.</p>
+<figure>
+  <a href="scheme-review.png"><img src="scheme-review.png" loading="lazy" width="880" height="575" alt="Signature Changes compares the old and new parameter lists for scale in numbers.sld and lists a caller in plot.scm."></a>
+  <figcaption>The procedure now requires a second argument. Select <strong>Caller of scale</strong> to check the call in <code>plot.scm</code>, even though that file did not change.</figcaption>
+</figure>
+<p>To find callers of a name under the caret, press <kbd>Ctrl+Shift+F12</kbd>. The search uses saved workspace files and skips comments and quoted data. Check each match in context because different local bindings, imports or macros may use the same name.</p>
+
+<h2 id="build">Generate C and run tests</h2>
+<p>Press <kbd>F7</kbd> to translate the saved Scheme file to C and open the result. To build a native executable from that source, you also need a C toolchain and the Plague Scheme runtime.</p>
+<p>Press <kbd>Shift+F7</kbd> to run saved <code>tests/*.scm</code> scripts in name order. If there are none, RevPad looks for <code>test.scm</code>. The run stops at the first failure.</p>

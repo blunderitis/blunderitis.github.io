@@ -8,7 +8,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RevPad &mdash; a lightweight VS Code alternative for Git review</title>
-  <meta name="description" content="Review local Git changes in C, C++, Rust, Go, and Scheme. Step through a patch, check findings on changed lines, and jump from a build error to its source.">
+  <meta name="description" content="Review local Git changes in C, C++, Rust, Go and Scheme. Compare images side by side, evaluate Scheme in the editor and jump from a build error to the source.">
   <link rel="canonical" href="https://mandala-dev.github.io/revpad/">
   <link rel="icon" href="/revpad/icon.png">
   <style>
@@ -36,7 +36,7 @@
     <nav><a href="../">&larr; mandala-dev</a><a href="/revpad/docs/">Documentation &rarr;</a></nav>
     <h1><img src="icon.png" alt="" width="64" height="64">RevPad</h1>
     <p class="lead">A lightweight VS Code alternative for the moment someone asks you to review a patch.</p>
-    <p>Review C, C++, Rust, Go, and <a href="/revpad/docs/editing/#scheme">Scheme</a> in a local Git checkout. Start with the changed files. Press <kbd>F9</kbd> to step through edits, click a deletion marker to see what was removed, and fix a line right there. The diff updates as you type.</p>
+    <p>Review C, C++, Rust, Go, and <a href="/revpad/docs/scheme/">Scheme</a> in a local Git checkout. Start with the changed files. Press <kbd>F9</kbd> to step through edits, click a deletion marker to see what was removed, and fix a line right there. The diff updates as you type.</p>
     <p><a href="/revpad/docs/">Open the user guide</a> (<kbd>F1</kbd>) &middot; <a href="/revpad/docs/shortcuts/">Keyboard shortcuts</a> &middot; <a href="/revpad/docs/install/">Installation help</a></p>
     <h2>Get RevPad v{{ app.version }}</h2>
     <div class="links">
@@ -47,14 +47,26 @@
       <a href="https://github.com/mandala-dev/RevPad">Source on GitHub</a>
     </div>
     <figure>
-      <a href="git-change-review.png"><img src="git-change-review.png" width="1030" height="386" alt="RevPad in no-ribbon mode. The Git Changes pane lists RetryPolicy.cpp and its test, and the editor highlights the new backoff limit."></a>
+      <a href="git-change-review.png"><img src="git-change-review.png" width="1030" height="422" alt="RevPad in no-ribbon mode. The Git Changes pane lists RetryPolicy.cpp and its test, and the editor highlights the new backoff limit."></a>
       <figcaption>Two files need review. The highlighted lines raise the backoff limit to 12. Open the test to check what happens at that boundary.</figcaption>
+    </figure>
+    <h2>Try a Scheme change while you review it</h2>
+    <p>Press <kbd>Ctrl+Enter</kbd> on an expression to see its value. Change a procedure, evaluate it again and try the same input in the <a href="/revpad/docs/scheme/#console">workspace console</a>. RevPad can install Plague Scheme on demand.</p>
+    <figure>
+      <a href="docs/scheme/scheme-console.png"><img src="docs/scheme/scheme-console.png" loading="lazy" width="880" height="575" alt="The Scheme console under squares.scm shows two results from the same procedure with different inputs."></a>
+      <figcaption>Evaluate the document once, then try another list in the console. The second call uses the definitions from the editor.</figcaption>
+    </figure>
+    <h2>Compare changed images</h2>
+    <p>Open an image in <strong>Git Changes</strong> to <a href="/revpad/docs/git/#images">compare both versions</a> at the same scale. Press <kbd>Esc</kbd> to close the comparison and <kbd>Shift+F9</kbd> to move to the next file.</p>
+    <figure>
+      <a href="docs/git/image-comparison.png"><img src="docs/git/image-comparison.png" loading="lazy" width="950" height="574" alt="RevPad compares two versions of an application icon, with the original on the left and the new icon on the right."></a>
+      <figcaption>Both icons are 256 × 256 pixels. The checkerboard shows transparency and the file sizes show how much the new icon saves.</figcaption>
     </figure>
     <h2>Pick up where you left off</h2>
     <p>RevPad <a href="/revpad/docs/editing/#sessions">reopens your saved tabs</a> by default. Keep several projects in the workspace pane and click the × on a folder to <a href="/revpad/docs/workspaces/#close">remove it from the list</a> while keeping its tabs open.</p>
     <h2>Review the next round of edits</h2>
     <p>Press <kbd>Ctrl+Shift+F8</kbd> to <a href="/revpad/docs/review/#checkpoint">save a checkpoint</a> before handing a patch back to a teammate or a coding agent. Even if the next edit comes in a new commit, you can see exactly what changed since your last pass. Mark files reviewed as you go. Files that change again return to the list.</p>
-    <p>Use <kbd>Alt+Shift+F8</kbd> to <a href="/revpad/docs/review/#signatures">compare function signatures</a> in C, C++, Rust and Go. Look up callers, leave line notes and copy the review as Markdown.</p>
+    <p>Use <kbd>Alt+Shift+F8</kbd> to <a href="/revpad/docs/review/#signatures">compare function signatures</a> in C, C++, Rust, Go and Scheme. Look up callers, leave line notes and copy the review as Markdown.</p>
     <h2>Check the lines you changed</h2>
     <p>If your VS Code review setup relies on several extensions, try the same patch in RevPad. <a href="/revpad/docs/analysis/">Code Review</a> brings Cppcheck findings for C and C++, Cargo Clippy warnings for Rust, and <code>go vet</code> diagnostics for Go into one list. In a Git workspace, it starts with findings on changed lines. Switch to the whole workspace when you want the broader picture.</p>
     <figure>

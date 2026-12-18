@@ -5,6 +5,8 @@ description: Navigate C, C++, Rust and Go with clangd, rust-analyzer and gopls i
 ---
 <p>Put the caret on a function name and press <kbd>F12</kbd> to open its definition or <kbd>Shift+F12</kbd> to find callers. RevPad chooses a language server for the saved file. Install that server on the <a href="../install/#tools">PATH available to RevPad</a>.</p>
 
+<p>For <a href="../scheme/#navigation">Scheme navigation</a>, RevPad indexes the workspace directly. You can jump to an imported library and look up references without a language server.</p>
+
 <h2 id="rust-go">Set up Rust and Go navigation</h2>
 <ul>
   <li><strong>Rust</strong> uses <a href="https://rust-analyzer.github.io/book/installation.html">rust-analyzer</a>. Open the Cargo project and allow time for the first lookup to load metadata. RevPad disables build scripts and procedural macros during navigation, so some generated symbols may be missing.</li>

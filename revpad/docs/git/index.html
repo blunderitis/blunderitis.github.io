@@ -39,7 +39,16 @@ description: Follow staged and unstaged changes in RevPad, step between changed 
     <tr><td><kbd>Shift</kbd> + <kbd>F10</kbd></td><td>Previous changed file in workspace order.</td></tr>
   </tbody>
 </table>
-<p>File navigation wraps and skips missing or deleted files. For an entire file that was removed, inspect the committed copy with <code>git show HEAD:path/to/file</code> using a repository-relative path.</p>
+<p>File navigation wraps and skips deleted text files. For a removed text file, inspect the committed copy with <code>git show HEAD:path/to/file</code> using a repository-relative path.</p>
+
+<h2 id="images">Compare image files</h2>
+<p>Select a changed PNG, JPEG, GIF, BMP, TIFF or ICO in <strong>Git Changes</strong>. The dialog shows the selected revision or checkpoint on the left and the working file on the right. Choose <a href="../review/#compare">Staged</a> to see the image in the index on the right, even if you have edited it again.</p>
+<figure>
+  <a href="image-comparison.png"><img src="image-comparison.png" width="950" height="574" alt="The former RevPad icon appears under Before and its replacement under After. Both show pixel dimensions and file size."></a>
+  <figcaption>Both sides use the same scale. A checkerboard reveals transparent areas. Resize the dialog to give each image more room.</figcaption>
+</figure>
+<p>For a new image only the right side is populated. Deleted images still open with the original on the left. Press <kbd>Esc</kbd> or click the window’s close button to dismiss the dialog. Continue with <kbd>Shift+F9</kbd> or <kbd>Shift+F10</kbd>.</p>
+<p>Preview availability depends on your platform’s image loaders. Multi-frame images show a still frame. Each preview is limited to 32 MiB of file data and 33,554,432 pixels, with at most 32,768 pixels along either edge. SVG files open as text.</p>
 
 <h2 id="save">Check the saved version</h2>
 <p>Save an edit before running <a href="../analysis/">Code Review</a> or a <a href="../build/">build</a>. After a commit, allow a moment for the file list and gutter to refresh. To see the patch outside RevPad, run <code>git diff HEAD</code> in a checkout with a commit.</p>

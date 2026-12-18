@@ -1,9 +1,9 @@
 {
-  "version": "2.1",
-  "source_commit": "1f00ae73599c0222eea6ea57ea0002f1c3e770a4",
-  "windows": "RevPad-2.1-x64-Setup.exe",
-  "linux": "RevPad-2.1-linux-x64.tar.gz",
-  "mac": "RevPad-2.1-macos-arm64.zip",
+  "version": "2.2",
+  "source_commit": "692d3bac7002b9e9aa5e28900c27e7980e92ea9f",
+  "windows": "RevPad-2.2-x64-Setup.exe",
+  "linux": "RevPad-2.2-linux-x64.tar.gz",
+  "mac": "RevPad-2.2-macos-arm64.zip",
   "topics": [
     {"group": "Start here", "label": "Your first review", "path": "/revpad/docs/"},
     {"label": "Installation", "path": "/revpad/docs/install/"},
@@ -13,6 +13,7 @@
     {"label": "Code analysis", "path": "/revpad/docs/analysis/"},
     {"label": "Definitions and references", "path": "/revpad/docs/cpp/"},
     {"label": "Build and test", "path": "/revpad/docs/build/"},
+    {"group": "Languages", "label": "Scheme", "path": "/revpad/docs/scheme/"},
     {"group": "Reference", "label": "Editing and recovery", "path": "/revpad/docs/editing/"},
     {"label": "Keyboard shortcuts", "path": "/revpad/docs/shortcuts/"},
     {"label": "Command line", "path": "/revpad/docs/command-line/"},

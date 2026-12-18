@@ -27,7 +27,7 @@ description: Look up RevPad shortcuts for Git review, tests, builds, symbol navi
   <thead><tr><th>Keys</th><th>Action</th></tr></thead>
   <tbody>
     <tr><td><kbd>F9</kbd> / <kbd>F10</kbd></td><td>Next or previous <a href="../git/#navigation">change in this file</a>. Stops at the end.</td></tr>
-    <tr><td><kbd>Shift+F9</kbd> / <kbd>Shift+F10</kbd></td><td>Next or previous changed file. Wraps and skips deletions.</td></tr>
+    <tr><td><kbd>Shift+F9</kbd> / <kbd>Shift+F10</kbd></td><td>Next or previous changed file. Includes <a href="../git/#images">deleted images</a> and skips deleted text files.</td></tr>
     <tr><td><kbd>F7</kbd></td><td><a href="../build/">Build Project</a>. Use <kbd>Enter</kbd> on a diagnostic to open the line.</td></tr>
     <tr><td><kbd>Shift+F7</kbd></td><td><a href="../build/#tests">Run the project tests</a>.</td></tr>
     <tr><td><kbd>Alt+Shift+F7</kbd></td><td><a href="../build/#one-test">Run the Rust or Go test at the caret</a>.</td></tr>
@@ -39,7 +39,32 @@ description: Look up RevPad shortcuts for Git review, tests, builds, symbol navi
     <tr><td><kbd>Alt+←</kbd> / <kbd>Alt+→</kbd></td><td>Go back or forward in navigation history. Use Option on Mac.</td></tr>
   </tbody>
 </table>
-<p>Open <a href="../analysis/">Code Review</a> by name from the command palette. Linux also has <kbd>Ctrl+Alt+G</kbd> and macOS has <kbd>⌘+Option+G</kbd>.</p>
+<p>Open <a href="../analysis/">Code Review</a> by name from the command palette. Use <kbd>Ctrl+Alt+G</kbd> on Windows or Linux and <kbd>⌘+Option+G</kbd> on Mac.</p>
+
+<h2 id="scheme">Scheme</h2>
+<p>These commands apply in a Scheme tab. Try the <a href="../scheme/#console">console example</a> or <a href="../scheme/#review">review a library change</a>. Use <kbd>Command</kbd> for <kbd>Ctrl</kbd> and <kbd>Option</kbd> for <kbd>Alt</kbd> on Mac.</p>
+<table>
+  <thead><tr><th>Keys</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>Ctrl+Shift+F6</kbd></td><td>Show or hide the console</td></tr>
+    <tr><td><kbd>Ctrl+Enter</kbd></td><td>Evaluate the selection or enclosing expression in the workspace session</td></tr>
+    <tr><td><kbd>Ctrl+Shift+Enter</kbd></td><td>Evaluate the entire buffer, including unsaved edits</td></tr>
+    <tr><td><kbd>Alt+Enter</kbd></td><td>Show the result at the caret</td></tr>
+    <tr><td><kbd>Alt+Shift+F7</kbd></td><td>Evaluate the top-level form at the caret</td></tr>
+    <tr><td><kbd>Ctrl+F6</kbd></td><td>Run the buffer as a program in a fresh process. Use <code>display</code> or <code>write</code> for output</td></tr>
+    <tr><td><kbd>F7</kbd></td><td>Compile the saved file to C and open the generated file</td></tr>
+    <tr><td><kbd>Shift+F7</kbd></td><td>Run saved <code>tests/*.scm</code> scripts in name order, or <code>test.scm</code> if there are none. Stop on the first failure</td></tr>
+    <tr><td><kbd>Ctrl+Alt+↑</kbd></td><td>Expand selection by one enclosing form</td></tr>
+    <tr><td><kbd>Ctrl+Alt+[</kbd> and <kbd>Ctrl+Alt+]</kbd></td><td>Move to the previous or next list</td></tr>
+    <tr><td><kbd>F12</kbd> or <kbd>F2</kbd></td><td>Go to a definition or follow an imported library to its declaration</td></tr>
+    <tr><td><kbd>Alt+F12</kbd></td><td>Preview a signature or built-in help</td></tr>
+    <tr><td><kbd>Shift+F12</kbd></td><td>List references in the workspace</td></tr>
+    <tr><td><kbd>Ctrl+Shift+F12</kbd></td><td>Find potential callers of the name at the caret</td></tr>
+    <tr><td><kbd>Ctrl+Alt+G</kbd></td><td>Check the current buffer for structural errors without running it</td></tr>
+    <tr><td><kbd>Ctrl+F7</kbd></td><td>List changed definitions, macros, libraries and exports</td></tr>
+    <tr><td><kbd>Alt+Shift+F8</kbd></td><td>Compare signatures and exports and jump to potential callers</td></tr>
+  </tbody>
+</table>
 
 <h2 id="files">Files and workspaces</h2>
 <table>

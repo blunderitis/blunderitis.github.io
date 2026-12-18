@@ -18,10 +18,11 @@ description: Edit Scheme scripts and libraries, choose syntax highlighting, find
 <h2 id="scheme">Edit Scheme scripts and libraries</h2>
 <p>Open a <code>.scm</code> script or a <code>.sld</code> library. The status bar shows <strong>Scheme</strong>. In dark mode, the colors for forms, names, strings and comments draw on VS Code’s Dark+ theme for Clojure.</p>
 <figure>
-  <a href="scheme.png"><img src="scheme.png" width="792" height="365" alt="RevPad highlights a Scheme script that imports a geometry library, translates a point and scales its coordinates."></a>
+  <a href="scheme.png"><img src="scheme.png" width="792" height="422" alt="RevPad highlights a Scheme script that imports a geometry library, translates a point and scales its coordinates."></a>
   <figcaption>The library and its example script are open in separate tabs. Check the language in the bottom right corner.</figcaption>
 </figure>
 <p>When the filename and extension give no hint, RevPad checks the first 8 KiB for an interpreter line such as <code>#!/usr/bin/env guile</code> or distinctive forms such as <code>(define-library …)</code>. It can also detect C, C++, Rust, Go and Python this way.</p>
+<p>RevPad indents Scheme forms, highlights matching delimiter levels and offers completion from your workspace. See <a href="../scheme/">Edit and review Scheme</a> to try the console, inspect an expression at the caret and find callers.</p>
 <p>Press <kbd>F9</kbd> and <kbd>F10</kbd> to step through changes. You can <a href="../review/#checkpoint">save a checkpoint</a> and review the next edits without installing a Scheme interpreter.</p>
 
 <h2 id="find">Find and replace</h2>
