@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mandala-dev.github.io/sitemap.xml
+Sitemap: https://blunderitis.github.io/sitemap.xml
