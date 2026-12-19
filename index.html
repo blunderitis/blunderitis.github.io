@@ -3,18 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101615">
-  <meta name="description" content="Browse blunderitis’s public repositories, from 3D and video editors to Scheme and bitmap UI tools. Retired projects are listed separately.">
+  <meta name="theme-color" content="#10110f">
+  <meta name="description" content="Software development as a chronic condition. Browse active and retired blunderitis repositories, from 3D and video editors to Scheme and bitmap UI tools.">
+  <meta property="og:title" content="blunderitis">
+  <meta property="og:description" content="Software development as a chronic condition.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://blunderitis.github.io/">
+  <meta property="og:image" content="https://blunderitis.github.io/blunderitis.jpg">
+  <meta property="og:image:alt" content="A pixel sign spelling blunder it is in red, green and blue">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Repositories · blunderitis</title>
   <link rel="canonical" href="https://blunderitis.github.io/">
-  <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="directory.css">
+  <link rel="icon" href="mark.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="directory.css?v=2">
   <script defer src="previews.js"></script>
 </head>
 <body id="top">
-  <header>
-    <div class="wrap bar">
-      <a class="brand" href="./"><img src="mark.svg" alt="" width="34" height="34">blunderitis</a>
+  <header class="wrap">
+    <a class="brand" href="./">
+      <img src="blunderitis.webp" width="1440" height="480" alt="blunderitis" fetchpriority="high">
+    </a>
+    <div>
+      <h1>Software development <span>as a chronic condition.</span></h1>
       <a class="profile" href="https://github.com/blunderitis">
         <svg width="19" height="19" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8a8.01 8.01 0 0 0 5.47 7.59c.4.07.55-.17.55-.39l-.01-1.49c-2.23.49-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.72-.5.06-.49.06-.49.8.06 1.22.83 1.22.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.96 0-.88.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.7 7.7 0 0 1 8 3.73c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.08-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.32c0 .22.15.47.55.39A8 8 0 0 0 8 0Z"/></svg>
         GitHub profile<span aria-hidden="true">↗</span>
@@ -22,14 +32,10 @@
     </div>
   </header>
   <main class="wrap">
-    <div class="masthead">
-      <h1>Repositories</h1>
-      <p>Graphics tools, code editors and Scheme experiments.</p>
-    </div>
     <section aria-labelledby="active">
       <div class="heading">
-        <h2 id="active">Active <span>8</span></h2>
-        <a href="#retired">Jump to retired <span aria-hidden="true">↓</span></a>
+        <h2 id="active">Active repositories <span>8</span></h2>
+        <a href="#retired"><span class="jump">Jump to </span>retired <span aria-hidden="true">↓</span></a>
       </div>
       <ul>
         <li>
@@ -104,7 +110,7 @@
         </li>
         <li>
           <a class="preview" href="previews/directory.webp" aria-label="Preview blunderitis.github.io">
-            <img src="previews/directory.webp" alt="The repository directory with a pixel-art forest skyline" width="320" height="200" loading="lazy">
+            <img src="previews/directory.webp" alt="The repository directory under the blunder it is pixel sign" width="320" height="200" loading="lazy">
           </a>
           <div>
             <h3><a href="https://github.com/blunderitis/blunderitis.github.io">blunderitis.github.io</a></h3>
@@ -116,7 +122,7 @@
     </section>
     <section class="archive" aria-labelledby="retired">
       <div class="heading">
-        <h2 id="retired">Retired <span>3</span></h2>
+        <h2 id="retired">Retired repositories <span>3</span></h2>
       </div>
       <p>Archived on GitHub and kept for reference. These repositories are no longer maintained.</p>
       <ul>
@@ -159,7 +165,7 @@
       <h2 id="preview-title"><span></span><strong hidden>Retired</strong></h2>
       <form method="dialog"><button aria-label="Close preview" autofocus>×</button></form>
     </div>
-    <img src="mark.svg" alt="">
+    <img src="mark.svg?v=2" alt="">
     <a class="source" href="https://github.com/blunderitis">View repository <span aria-hidden="true">↗</span></a>
   </dialog>
 </body>
