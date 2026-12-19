@@ -1,55 +1,166 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Public repositories | blunderitis</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #101413; color: #e7ece8; font: 1rem/1.6 'Courier Prime', 'Courier New', monospace; }
-    main { max-width: 77rem; margin: auto; padding: 1.5rem clamp(1rem, 5vw, 4rem) 3rem; }
-    a { color: #a7ebac; text-underline-offset: .22em; }
-    a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-    h1 { font-size: clamp(2.8rem, 8vw, 5rem); letter-spacing: -.07em; line-height: 1; margin: 2.4rem 0 .6rem; }
-    p { max-width: 74ch; }
-    ul { list-style: none; max-width: 74ch; padding: 0; margin: 2rem 0 0; }
-    li { padding: 1rem 0; border-top: 1px dashed #455348; }
-    li a { font-size: 1.15rem; font-weight: bold; overflow-wrap: anywhere; }
-    li p { margin: .25rem 0 0; }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101615">
+  <meta name="description" content="Browse blunderitis’s public repositories, from 3D and video editors to Scheme and bitmap UI tools. Retired projects are listed separately.">
+  <title>Repositories · blunderitis</title>
+  <link rel="canonical" href="https://blunderitis.github.io/">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="directory.css">
+  <script defer src="previews.js"></script>
 </head>
-<body>
-    <main>
-        <header>
-            <nav><a href="https://github.com/blunderitis">blunderitis on GitHub</a></nav>
-            <h1>Public repositories</h1>
-        </header>
-        <ul>
-            <li>
-                <a href="https://toyfix.org/">ToyFix</a>
-                <p>A keyboard-first 3D scene editor for animating scenes and rendering them to video.</p>
-            </li>
-            <li>
-                <a href="revpad/">RevPad</a>
-                <p>A lightweight editor for reviewing Git changes in C, C++, Rust, Go, and Scheme on Windows, Linux, and macOS.</p>
-            </li>
-            <li>
-                <a href="https://github.com/blunderitis/blunderitis.github.io">blunderitis.github.io</a>
-                <p>The source for this repository directory.</p>
-            </li>
-            <li>
-                <a href="https://github.com/blunderitis/MonoGame3D">MonoGame3D</a>
-                <p>3D extensions and examples for the MonoGame framework.</p>
-            </li>
-            <li>
-                <a href="https://github.com/blunderitis/state-machine-cat">state-machine-cat</a>
-                <p>Generate state diagrams from plain-text descriptions.</p>
-            </li>
-            <li>
-                <a href="https://github.com/blunderitis/strict-state">strict-state</a>
-                <p>Visually edit and simulate state machines.</p>
-            </li>
-        </ul>
-    </main>
+<body id="top">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="./"><img src="mark.svg" alt="" width="34" height="34">blunderitis</a>
+      <a class="profile" href="https://github.com/blunderitis">
+        <svg width="19" height="19" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8a8.01 8.01 0 0 0 5.47 7.59c.4.07.55-.17.55-.39l-.01-1.49c-2.23.49-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.72-.5.06-.49.06-.49.8.06 1.22.83 1.22.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.96 0-.88.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.7 7.7 0 0 1 8 3.73c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.08-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.32c0 .22.15.47.55.39A8 8 0 0 0 8 0Z"/></svg>
+        GitHub profile<span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="masthead">
+      <h1>Repositories</h1>
+      <p>Graphics tools, code editors and Scheme experiments.</p>
+    </div>
+    <section aria-labelledby="active">
+      <div class="heading">
+        <h2 id="active">Active <span>8</span></h2>
+        <a href="#retired">Jump to retired <span aria-hidden="true">↓</span></a>
+      </div>
+      <ul>
+        <li>
+          <a class="preview" href="previews/toyfix.webp" aria-label="Preview ToyFix">
+            <img src="previews/toyfix.webp" alt="A lit 3D scene with a selected chair and a table in ToyFix" width="320" height="200">
+          </a>
+          <div>
+            <h3><a href="https://github.com/blunderitis/toyfix">ToyFix</a></h3>
+            <p>Animate 3D scenes, light them, cut between cameras and render the result to video.</p>
+            <div class="meta"><span>C++</span> <a href="https://toyfix.org/">Visit site <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </li>
+        <li>
+          <a class="preview" href="previews/revpad.webp" aria-label="Preview RevPad">
+            <img src="previews/revpad.webp" alt="RevPad showing changed files alongside a C++ source file" width="320" height="200">
+          </a>
+          <div>
+            <h3><a href="https://github.com/blunderitis/RevPad">RevPad</a></h3>
+            <p>Review Git changes and jump between definitions in C, C++, Rust, Go and Scheme.</p>
+            <div class="meta"><span>C++</span> <a href="revpad/">Visit site <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </li>
+        <li>
+          <a class="preview" href="previews/toycut.webp" aria-label="Preview ToyCut">
+            <img src="previews/toycut.webp" alt="ToyCut previewing a robot duel above the picture and sound tracks" width="320" height="200">
+          </a>
+          <div>
+            <h3><a href="https://github.com/blunderitis/toycut">ToyCut</a></h3>
+            <p>Arrange video clips, mix three sound tracks and export an MP4.</p>
+            <div class="meta"><span>C++</span></div>
+          </div>
+        </li>
+        <li>
+          <a class="preview" href="previews/bitgui.webp" aria-label="Preview BitGUI">
+            <img src="previews/bitgui.webp" alt="Two signal traces and a timeline in the BitGUI widget gallery" width="320" height="200">
+          </a>
+          <div>
+            <h3><a href="https://github.com/blunderitis/bitgui">BitGUI</a></h3>
+            <p>Draw bitmap text, controls and timelines in OpenGL applications.</p>
+            <div class="meta"><span>C++</span></div>
+          </div>
+        </li>
+        <li>
+          <a class="preview console" href="previews/scheme.webp" aria-label="Preview Plague Scheme">
+            <img src="previews/scheme.webp" alt="A Scheme session defining a square function and mapping it over a list" width="320" height="200" loading="lazy">
+          </a>
+          <div>
+            <h3><a href="https://github.com/blunderitis/plague-scheme">Plague Scheme</a></h3>
+            <p>Embed a Scheme interpreter in a C or C++ application, or compile Scheme to C.</p>
+            <div class="meta"><span class="c">C</span></div>
+          </div>
+        </li>
+        <li>
+          <a class="preview" href="previews/examples.webp" aria-label="Preview Plague Scheme Examples">
+            <img src="previews/examples.webp" alt="A draggable island map in the Linalg Lab example" width="320" height="200" loading="lazy">
+          </a>
+          <div>
+            <h3><a href="https://github.com/blunderitis/plague-scheme-examples">Plague Scheme Examples</a></h3>
+            <p>Explore Scheme through playable games, interactive maps and matrix demos.</p>
+            <div class="meta"><span class="scheme">Scheme</span></div>
+          </div>
+        </li>
+        <li>
+          <a class="preview" href="previews/toyfix-site.webp" aria-label="Preview toyfix-website">
+            <img src="previews/toyfix-site.webp" alt="The ToyFix homepage with a 3D workshop scene and downloads" width="320" height="200" loading="lazy">
+          </a>
+          <div>
+            <h3><a href="https://github.com/blunderitis/toyfix-website">toyfix-website</a></h3>
+            <p>Source for the ToyFix website, with the user guide, scene examples and downloads.</p>
+            <div class="meta"><span class="html">HTML</span> <a href="https://toyfix.org/guide/">User guide <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </li>
+        <li>
+          <a class="preview" href="previews/directory.webp" aria-label="Preview blunderitis.github.io">
+            <img src="previews/directory.webp" alt="The repository directory with a pixel-art forest skyline" width="320" height="200" loading="lazy">
+          </a>
+          <div>
+            <h3><a href="https://github.com/blunderitis/blunderitis.github.io">blunderitis.github.io</a></h3>
+            <p>The source for this directory and the project pages hosted here.</p>
+            <div class="meta"><span class="html">HTML</span></div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="archive" aria-labelledby="retired">
+      <div class="heading">
+        <h2 id="retired">Retired <span>3</span></h2>
+      </div>
+      <p>Archived on GitHub and kept for reference. These repositories are no longer maintained.</p>
+      <ul>
+        <li>
+          <a class="preview" href="previews/monogame.webp" aria-label="Preview MonoGame3D">
+            <img src="previews/monogame.webp" alt="A dimly lit room rendered in MonoGame3D" width="320" height="200" loading="lazy">
+          </a>
+          <div>
+            <h3><a href="https://github.com/blunderitis/MonoGame3D">MonoGame3D</a> <strong>Retired</strong></h3>
+            <p>Load Blender scenes in MonoGame and experiment with lighting and custom shaders.</p>
+            <div class="meta"><span class="cs">C#</span></div>
+          </div>
+        </li>
+        <li>
+          <a class="preview strict" href="previews/strict-state.webp" aria-label="Preview strict-state">
+            <img src="previews/strict-state.webp" alt="Two strict-state editor windows showing machine definitions and diagrams" width="320" height="200" loading="lazy">
+          </a>
+          <div>
+            <h3><a href="https://github.com/blunderitis/strict-state">strict-state</a> <strong>Retired</strong></h3>
+            <p>Draw state machines and simulate how they respond to events.</p>
+            <div class="meta"><span class="svelte">Svelte</span></div>
+          </div>
+        </li>
+        <li>
+          <a class="preview chart" href="previews/smcat.webp" aria-label="Preview state-machine-cat">
+            <img src="previews/smcat.webp" alt="A state diagram connecting sleep, play, eat and meow" width="320" height="200" loading="lazy">
+          </a>
+          <div>
+            <h3><a href="https://github.com/blunderitis/state-machine-cat">state-machine-cat</a> <strong>Retired</strong></h3>
+            <p>Turn plain-text descriptions of states and transitions into diagrams.</p>
+            <div class="meta"><span class="fork">Fork</span></div>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <footer class="wrap"><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
+  <dialog aria-labelledby="preview-title">
+    <div class="bar">
+      <h2 id="preview-title"><span></span><strong hidden>Retired</strong></h2>
+      <form method="dialog"><button aria-label="Close preview" autofocus>×</button></form>
+    </div>
+    <img src="mark.svg" alt="">
+    <a class="source" href="https://github.com/blunderitis">View repository <span aria-hidden="true">↗</span></a>
+  </dialog>
 </body>
 </html>
