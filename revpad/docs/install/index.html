@@ -4,12 +4,12 @@ title: Install RevPad
 description: Download RevPad for Windows, Linux x64 or Apple Silicon. Check runtime requirements and choose the tools needed for Git review, search and symbol navigation.
 ---
 {% assign app = site.data.revpad %}
-{% capture download %}https://github.com/mandala-dev/RevPad/releases/download/v{{ app.version }}/{% endcapture %}
+{% capture download %}https://github.com/blunderitis/RevPad/releases/download/v{{ app.version }}/{% endcapture %}
 <p>Choose the package for your machine. You can edit text immediately. Install the extra tools below as you need them.</p>
 
 <h2 id="windows">Windows</h2>
 <p><a href="{{ download }}{{ app.windows }}">Download the x64 installer</a>. Run <code>{{ app.windows }}</code>. For C and C++ definition lookup, select <strong>Install C/C++ navigation</strong> during setup to download clangd.</p>
-<p>The <a href="https://github.com/mandala-dev/RevPad/releases/tag/v{{ app.version }}">release page</a> also has standalone editor MSIs and portable ZIPs for x64, x86 and ARM64. For a portable copy, extract the ZIP into a writable directory and run <code>RevPad.exe</code>. For navigation, make <code>clangd.exe</code> available on <code>PATH</code> or put it under <code>clangd\bin</code> beside the editor.</p>
+<p>The <a href="https://github.com/blunderitis/RevPad/releases/tag/v{{ app.version }}">release page</a> also has standalone editor MSIs and portable ZIPs for x64, x86 and ARM64. For a portable copy, extract the ZIP into a writable directory and run <code>RevPad.exe</code>. For navigation, make <code>clangd.exe</code> available on <code>PATH</code> or put it under <code>clangd\bin</code> beside the editor.</p>
 
 <h2 id="linux">Linux x64</h2>
 <p><a href="{{ download }}{{ app.linux }}">Download the Linux archive</a>. The packaged build uses GTK 3, json-c, Hunspell 1.7 and TinyXML-2 (<code>libtinyxml2.so.10</code>) runtimes compatible with Ubuntu 24.04. Run these commands in the download directory.</p>

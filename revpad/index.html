@@ -1,7 +1,7 @@
 ---
 ---
 {% assign app = site.data.revpad %}
-{% capture download %}https://github.com/mandala-dev/RevPad/releases/download/v{{ app.version }}/{% endcapture %}
+{% capture download %}https://github.com/blunderitis/RevPad/releases/download/v{{ app.version }}/{% endcapture %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -9,7 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RevPad &mdash; a lightweight VS Code alternative for Git review</title>
   <meta name="description" content="Review local Git changes in C, C++, Rust, Go and Scheme. Compare images side by side, evaluate Scheme in the editor and jump from a build error to the source.">
-  <link rel="canonical" href="https://mandala-dev.github.io/revpad/">
+  <link rel="canonical" href="https://blunderitis.github.io/revpad/">
   <link rel="icon" href="/revpad/icon.png">
   <style>
     * { box-sizing: border-box; }
@@ -33,7 +33,7 @@
 </head>
 <body>
   <main>
-    <nav><a href="../">&larr; mandala-dev</a><a href="/revpad/docs/">Documentation &rarr;</a></nav>
+    <nav><a href="../">&larr; blunderitis</a><a href="/revpad/docs/">Documentation &rarr;</a></nav>
     <h1><img src="icon.png" alt="" width="64" height="64">RevPad</h1>
     <p class="lead">A lightweight VS Code alternative for the moment someone asks you to review a patch.</p>
     <p>Review C, C++, Rust, Go, and <a href="/revpad/docs/scheme/">Scheme</a> in a local Git checkout. Start with the changed files. Press <kbd>F9</kbd> to step through edits, click a deletion marker to see what was removed, and fix a line right there. The diff updates as you type.</p>
@@ -43,8 +43,8 @@
       <a class="download" href="{{ download }}{{ app.windows }}">Download for Windows x64</a>
       <a class="download" href="{{ download }}{{ app.linux }}">Download for Linux x64</a>
       <a class="download" href="{{ download }}{{ app.mac }}">Mac preview (Apple Silicon)</a>
-      <a href="https://github.com/mandala-dev/RevPad/releases/latest">All downloads and release notes</a>
-      <a href="https://github.com/mandala-dev/RevPad">Source on GitHub</a>
+      <a href="https://github.com/blunderitis/RevPad/releases/latest">All downloads and release notes</a>
+      <a href="https://github.com/blunderitis/RevPad">Source on GitHub</a>
     </div>
     <figure>
       <a href="git-change-review.png"><img src="git-change-review.png" width="1030" height="422" alt="RevPad in no-ribbon mode. The Git Changes pane lists RetryPolicy.cpp and its test, and the editor highlights the new backoff limit."></a>

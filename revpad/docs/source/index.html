@@ -6,7 +6,7 @@ description: Compile the RevPad editor on Windows, Linux or macOS from the publi
 <p>These instructions use the same source tag as the v{{ site.data.revpad.version }} downloads. To compile your own program inside RevPad, see <a href="../build/">Build a project</a>.</p>
 
 <h2 id="checkout">Get the release source</h2>
-<pre><code>git clone https://github.com/mandala-dev/RevPad.git
+<pre><code>git clone https://github.com/blunderitis/RevPad.git
 cd RevPad
 git switch --detach v{{ site.data.revpad.version }}</code></pre>
 <p>To build the latest development code instead, skip the last command. Run the commands below from the repository root.</p>
@@ -39,4 +39,4 @@ open build/macos/package/RevPad.app</code></pre>
 <p>Run the tests from a logged-in desktop with Git and ripgrep installed.</p>
 <pre><code>XDG_DATA_DIRS="$(brew --prefix)/share:/usr/local/share:/usr/share" \
   ctest --test-dir build/macos --output-on-failure</code></pre>
-<p>RevPad is developed with help from OpenAI Codex. See the <a href="https://github.com/mandala-dev/RevPad/tree/{{ site.data.revpad.source_commit }}">release source</a> for project credits, licensing and build scripts.</p>
+<p>RevPad is developed with help from OpenAI Codex. See the <a href="https://github.com/blunderitis/RevPad/tree/{{ site.data.revpad.source_commit }}">release source</a> for project credits, licensing and build scripts.</p>
