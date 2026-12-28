@@ -9,7 +9,7 @@ description: Navigate C, C++, Rust and Go with clangd, rust-analyzer and gopls i
 
 <h2 id="rust-go">Set up Rust and Go navigation</h2>
 <ul>
-  <li><strong>Rust</strong> uses <a href="https://rust-analyzer.github.io/book/installation.html">rust-analyzer</a>. Open the Cargo project and allow time for the first lookup to load metadata. RevPad disables build scripts and procedural macros during navigation, so some generated symbols may be missing.</li>
+  <li><strong>Rust</strong> uses <a href="https://rust-analyzer.github.io/book/installation.html">rust-analyzer</a>. Open the Cargo project. A lookup waits up to 30 seconds while rust-analyzer loads or reloads the project. If RevPad asks you to try again, leave the project open and repeat the lookup once loading finishes. RevPad disables build scripts and procedural macros during navigation, so some generated symbols may be missing.</li>
   <li><strong>Go</strong> uses <a href="https://go.dev/gopls/">gopls</a>. Open a module with <code>go.mod</code> or a workspace with <code>go.work</code>.</li>
 </ul>
 <p>Check the installation with <code>rust-analyzer --version</code> or <code>gopls version</code>. You can <a href="../review/#signatures">compare signatures</a> and <a href="../build/#one-test">run a test</a> without either server.</p>

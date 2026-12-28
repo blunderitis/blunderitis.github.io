@@ -48,7 +48,14 @@ description: Evaluate Scheme in RevPad’s workspace console, inspect a result a
 <p>A console form can span several lines. A Scheme <code>read</code> on standard input sees end of file. Evaluation has a 30-second timeout, a five-million-step budget and a 1 MiB submission limit including source offsets. Plague Scheme limits individual standalone source files, libraries and includes to 64 KiB.</p>
 
 <h2 id="navigation">Navigate a library</h2>
-<p>RevPad indents forms and colors nested parentheses. Press <kbd>Ctrl+Alt+Up</kbd> to select the enclosing form. Repeat to expand it. Type a space after a procedure name for its argument list. Completion uses the open buffer and a background index of the workspace.</p>
+<p>RevPad indents forms and colors nested parentheses. Press <kbd>Ctrl+Alt+Up</kbd> to select the enclosing form. Repeat to expand it. Type a space after a procedure name for its argument list. Completion uses the open buffer and a background index of the workspace. For a file outside the active workspace, navigation and completion search the file’s own folder.</p>
+<p>To try record navigation, save this example in a Scheme file. Place the caret on <code>point-x</code> in the last line and press <kbd>F12</kbd> to jump to the field declaration. You can also follow the constructor, predicate or setter.</p>
+<pre><code>(define-record-type &lt;point&gt;
+  (make-point x)
+  point?
+  (x point-x set-point-x!))
+
+(point-x (make-point 4))</code></pre>
 <p>Use <kbd>F12</kbd> to open a definition or follow an imported library, <kbd>Alt+F12</kbd> to preview a signature or built-in help and <kbd>Shift+F12</kbd> to list references. Press <kbd>Ctrl+Alt+G</kbd> to check the structure of the current buffer without running it.</p>
 
 <h2 id="review">Check a changed procedure and its callers</h2>
