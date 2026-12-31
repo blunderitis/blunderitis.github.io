@@ -22,6 +22,9 @@ description: Download RevPad for Windows, Linux x64 or Apple Silicon. Check runt
 <p><a href="{{ download }}{{ app.mac }}">Download the Apple Silicon ZIP</a>. This preview targets macOS 26. Extract the archive, move <code>RevPad.app</code> to Applications and open it from Finder. The app includes the GTK runtime and Cppcheck.</p>
 <aside class="caution">The v{{ app.version }} preview is ad hoc signed and has no Apple notarization. macOS may block it. You can also <a href="../source/#mac">build the app locally</a>.</aside>
 
+<h2 id="platforms">Platform differences</h2>
+<p>Windows can check for updates automatically. To change this setting, search for <strong>updates</strong> in Preferences. On Linux and Mac, check the <a href="https://github.com/blunderitis/RevPad/releases/latest">latest release</a> for new packages. See the <a href="https://github.com/blunderitis/RevPad/blob/v{{ app.version }}/LINUX-DIFFERENCES.md">Linux and Windows comparison</a> for differences in search, tab handling and workspace menus.</p>
+
 <h2 id="tools">Tools for each task</h2>
 <table>
   <thead><tr><th>Task</th><th>What RevPad uses</th></tr></thead>

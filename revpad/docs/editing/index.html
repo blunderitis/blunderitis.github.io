@@ -30,6 +30,18 @@ description: Edit Scheme scripts and libraries, choose syntax highlighting, find
 <p>On Linux or Mac, enable <strong>Regex</strong> and try finding <code>retry_([0-9]+)</code> and replacing it with <code>attempt_\1</code>. A match such as <code>retry_12</code> becomes <code>attempt_12</code>. Check one replacement before using <strong>Replace All</strong> across the document.</p>
 <p>Use <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> to search a folder. Save any edits you want included. Linux and Mac use <code>rg</code> from ripgrep for this search.</p>
 
+<p>On Windows, choose <strong>Find All In All Tabs</strong> to search open documents. A folder search uses the encoding and change history settings in effect when it starts. To apply a new preference, start a new search.</p>
+
+<h2 id="annotations">Add notes to matching lines on Windows</h2>
+<p>To flag Python lines containing 🔥 or 🐛, add this example to <code>userconfig</code> or a <code>.bplex</code> file in the RevPad data folder. Use <code>%APPDATA%\RevPad</code> for an installed copy or the folder containing <code>RevPad.exe</code> for a portable copy. Restart RevPad and open a Python file.</p>
+<pre><code>[SCLEX_PYTHON]
+Lexer=2
+LexerName=python
+ann001regex=.*(?:🔥|🐛).*
+ann001text=Check this line</code></pre>
+<p>Try a line such as <code># 🐛 retry twice</code>. RevPad shows <strong>Check this line</strong> at its end. Give each rule a three-digit number from <code>000</code> to <code>999</code> and use the same number for both keys. A malformed key is ignored.</p>
+<p>The expression matches the entire line, so keep <code>.*</code> on both sides to find a marker anywhere. Matching works on UTF-8 bytes. Group emoji with <code>(?:🔥|🐛)</code> because a character class such as <code>[🔥🐛]</code> can match individual bytes from unrelated characters. Linux and macOS ignore these annotation keys.</p>
+
 <h2 id="format">Preserve file formatting</h2>
 <p>On Windows, plain ASCII files open as UTF-8 by default unless you prefer the local code page. A project can request a UTF-8 byte-order mark with <code>charset = utf-8-bom</code> in <code>.editorconfig</code>.</p>
 <p>If the current Windows encoding can’t represent a character you typed, RevPad offers to save as UTF-8. Declining leaves the original file untouched and your edits open in the tab.</p>
