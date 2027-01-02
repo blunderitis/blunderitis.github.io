@@ -7,7 +7,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RevPad &mdash; a lightweight VS Code alternative for Git review</title>
+  <title>RevPad &mdash; a lightweight editor for reviewing Git changes</title>
   <meta name="description" content="Review local Git changes in C, C++, Rust, Go and Scheme. Compare images side by side, evaluate Scheme in the editor and jump from a build error to the source.">
   <link rel="canonical" href="https://blunderitis.github.io/revpad/">
   <link rel="icon" href="/revpad/icon.png">
@@ -24,6 +24,7 @@
     nav { display: flex; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
     .links { display: flex; flex-wrap: wrap; gap: .8rem 1.6rem; align-items: center; margin: 1.5rem 0; }
     .download { background: #adeeaf; color: #101413; padding: .6rem 1rem; text-decoration: none; font-weight: bold; }
+    @media (max-width: 40rem) { .download { width: 100%; text-align: center; } }
     figure { margin: 2rem 0; }
     img { display: block; width: 100%; height: auto; border: 1px solid #414a42; }
     figcaption, footer { font-size: .92rem; color: #bdc9bf; }
@@ -35,18 +36,26 @@
   <main>
     <nav><a href="../">&larr; blunderitis</a><a href="/revpad/docs/">Documentation &rarr;</a></nav>
     <h1><img src="icon.png" alt="" width="64" height="64">RevPad</h1>
-    <p class="lead">A lightweight VS Code alternative for the moment someone asks you to review a patch.</p>
-    <p>Review C, C++, Rust, Go, and <a href="/revpad/docs/scheme/">Scheme</a> in a local Git checkout. Start with the changed files. Press <kbd>F9</kbd> to step through edits, click a deletion marker to see what was removed, and fix a line right there. The diff updates as you type.</p>
-    <p><a href="/revpad/docs/">Open the user guide</a> (<kbd>F1</kbd>) &middot; <a href="/revpad/docs/shortcuts/">Keyboard shortcuts</a> &middot; <a href="/revpad/docs/install/">Installation help</a></p>
-    <h2>Get RevPad v{{ app.version }}</h2>
+    <p class="lead">A lightweight editor for reviewing code changes.</p>
+    <p>Open a Git checkout. Step through the changes. Fix what you find. Pick up where you left off when the next patch arrives.</p>
+    <p>Review C, C++, Rust, Go and <a href="/revpad/docs/scheme/">Scheme</a> offline, with no account. RevPad is free and open source under the <a href="https://github.com/blunderitis/RevPad/blob/main/LICENSE">GPL&nbsp;v3</a>.</p>
+    <h2 id="downloads">Get RevPad v{{ app.version }}</h2>
     <div class="links">
-      <a class="download" href="{{ download }}{{ app.windows }}">Download for Windows x64</a>
-      <a class="download" href="{{ download }}{{ app.linux }}">Download for Linux x64</a>
+      <a class="download" href="{{ download }}{{ app.windows }}">Windows x64 installer</a>
+      <a class="download" href="{{ download }}{{ app.windows_portable }}">Windows x64 portable ZIP</a>
+      <a class="download" href="{{ download }}{{ app.linux }}">Linux x64</a>
       <a class="download" href="{{ download }}{{ app.mac }}">Mac preview (Apple Silicon)</a>
+    </div>
+    <div class="links">
       <a href="https://github.com/blunderitis/RevPad/releases/latest">All downloads and release notes</a>
+      <a href="/revpad/docs/install/">Installation and checksums</a>
       <a href="https://github.com/blunderitis/RevPad">Source on GitHub</a>
+      <a href="https://www.fosshub.com/RevPad.html">Listed on FossHub</a>
     </div>
     <p>On Windows, v{{ app.version }} opens and closes large groups of tabs faster. <a href="/revpad/docs/editing/#find">Folder searches</a> keep the settings you started with, and a mistyped key in a style file no longer disrupts other <a href="/revpad/docs/editing/#annotations">line annotations</a>.</p>
+    <h2>Review your first change</h2>
+    <p>Start with the changed files. Press <kbd>F9</kbd> to step through edits, click a deletion marker to see what was removed, and fix a line right there. The diff updates as you type.</p>
+    <p><a href="/revpad/docs/">Open the user guide</a> (<kbd>F1</kbd>) &middot; <a href="/revpad/docs/shortcuts/">Keyboard shortcuts</a></p>
     <figure>
       <a href="git-change-review.png"><img src="git-change-review.png" width="1030" height="422" alt="RevPad in no-ribbon mode. The Git Changes pane lists RetryPolicy.cpp and its test, and the editor highlights the new backoff limit."></a>
       <figcaption>Two files need review. The highlighted lines raise the backoff limit to 12. Open the test to check what happens at that boundary.</figcaption>
